@@ -105,8 +105,10 @@ in this browser only.
   out to the sides. A grown-up can press "Play with N" to start with the players already locked in.
 - **Slow:** close other tabs and apps. The console switches to a lighter body tracker by itself when the
   computer is slow.
-- **Voice not speaking:** only voices installed on this computer are used (never online voices). On a Mac,
-  System Settings, Accessibility, Spoken Content lists them.
+- **The voice:** a soft female Indian English voice is used when the computer has one (on a Mac: Tara,
+  Isha or Veena; in Chrome usually Lekha, which reads English with an Indian accent; on Windows: Heera), and
+  only voices installed on this computer, never online ones. To add more, on a Mac: System Settings,
+  Accessibility, Spoken Content, System voice, Manage Voices, English (India).
 
 ## For developers
 

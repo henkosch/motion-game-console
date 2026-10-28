@@ -5,13 +5,38 @@ let voice = null;
 let enabled = true;
 let picked = false;
 
+// A soft, female Indian English voice first. Apple: Tara, Isha, Veena, Sangeeta; Windows: Heera, Neerja, Kajal.
+// Lekha is a Hindi voice that reads English with an Indian accent. Then other gentle female English voices,
+// then male Indian English voices, then whatever English voice there is.
+const FEMALE_IN = ['Tara', 'Isha', 'Veena', 'Sangeeta', 'Microsoft Heera', 'Microsoft Neerja', 'Microsoft Kajal', 'Heera', 'Neerja', 'Kajal'];
+const MALE_IN = ['Rishi', 'Aman', 'Ravi', 'Prabhat', 'Hemant', 'Madhur', 'Microsoft Ravi', 'Microsoft Prabhat'];
+const FEMALE_OTHER = ['Samantha', 'Karen', 'Moira', 'Tessa', 'Fiona', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira'];
+
+/**
+ * The voice to use from those the browser offers. Only voices built into this computer (localService).
+ * @param {SpeechSynthesisVoice[]} voices
+ */
+export function chooseVoice(voices) {
+  const local = voices.filter((v) => v.localService);
+  const named = (names, list) => names.map((n) => list.find((v) => v.name === n || v.name.startsWith(`${n} `))).find(Boolean);
+  const english = local.filter((v) => /^en/i.test(v.lang));
+  const indian = english.filter((v) => /^en[-_]IN/i.test(v.lang));
+  const isMale = (v) => MALE_IN.some((n) => v.name === n || v.name.startsWith(`${n} `));
+  return (
+    named(FEMALE_IN, indian) ??
+    indian.find((v) => !isMale(v)) ??
+    named(['Lekha'], local) ??
+    named(FEMALE_OTHER, english) ??
+    indian[0] ??
+    english[0] ??
+    null
+  );
+}
+
 function pick() {
   const synth = globalThis.speechSynthesis;
   if (!synth) return null;
-  const local = synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang));
-  // friendly, clear voices first when the computer has them
-  const prefer = ['Samantha', 'Karen', 'Moira', 'Tessa', 'Daniel', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira'];
-  voice = prefer.map((n) => local.find((v) => v.name.startsWith(n))).find(Boolean) ?? local[0] ?? null;
+  voice = chooseVoice(synth.getVoices());
   picked = true;
   return voice;
 }
@@ -37,8 +62,10 @@ export function say(text, { interrupt = false } = {}) {
   const u = new SpeechSynthesisUtterance(text);
   u.voice = voice;
   u.lang = voice.lang;
-  u.rate = 0.95;
-  u.pitch = 1.1;
+  // soft and unhurried: a little slower than normal, natural pitch, not at full volume
+  u.rate = 0.88;
+  u.pitch = 1.0;
+  u.volume = 0.9;
   synth.speak(u);
 }
 
