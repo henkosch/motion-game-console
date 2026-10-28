@@ -90,7 +90,7 @@ export class Body {
     this.t = -1;
     this.px = null;
     /** every move so far (kept when the kid leaves and comes back: the exercise summary) */
-    this.counts = { jumps: 0, flaps: 0, throws: 0, steps: 0, circles: 0, knees: 0, jacks: 0, squats: 0 };
+    this.counts = { jumps: 0, flaps: 0, throws: 0, steps: 0, circles: 0, knees: 0, jacks: 0, squats: 0, swipes: 0 };
     this.reseed();
   }
 
@@ -115,6 +115,8 @@ export class Body {
     this.jackOpenAt = -Infinity;
     this.flapRate = 0;
     this.downAt = [-Infinity, -Infinity];
+    this.swipeTrail = [[], []]; // each hand's last few positions
+    this.swipeAt = [-Infinity, -Infinity];
     this.energy = 0;
     this.poseEma = { airplane: 0, armsUp: 0, handsHead: 0 };
     this.pose = { airplane: false, armsUp: false, handsHead: false };
@@ -133,6 +135,7 @@ export class Body {
       step: 0,
       circled: 0, // arm circles finished (0, 1 or 2)
       kneeUp: /** @type {('L'|'R')[]} */ ([]), // a knee came up (marching, running on the spot)
+      swiped: /** @type {('L'|'R')[]} */ ([]), // a fast, big sweep of a hand (slicing, karate chop)
       jacked: false, // a star jump: arms and legs out wide
       squatted: false, // came back up from a squat
     };
@@ -308,6 +311,24 @@ export class Body {
       }
     });
 
+    // Swipe: a hand sweeps more than 1.4 body units within a quarter of a second, in any direction (a slice,
+    // a chop, a big fast wave). Measured against the shoulders, so walking or jumping isn't a swipe. One per
+    // hand per 0.3 s, so one long sweep is one swipe.
+    [LM.wrL, LM.wrR].forEach((wi, k) => {
+      const w = px[wi];
+      const trail = this.swipeTrail[k];
+      if (w.v < 0.4) return void (trail.length = 0);
+      const at = { x: w.x - sh.x, y: w.y - sh.y };
+      trail.push({ ...at, t });
+      while (trail.length && t - trail[0].t > 0.25) trail.shift();
+      if (t - this.swipeAt[k] < 0.3) return;
+      if (trail.some((q) => dist(q, at) / s > 1.4)) {
+        this.swipeAt[k] = t;
+        ev.swiped.push(k ? 'R' : 'L');
+        trail.length = 0;
+      }
+    });
+
     // Sidestep: the shoulders travel more than 0.8 s sideways within 0.6 s.
     if (!this.stepFrom || t - this.stepFrom.t > 0.6) this.stepFrom = { x: sh.x, t };
     const travel = (sh.x - this.stepFrom.x) / s;
@@ -329,6 +350,7 @@ export class Body {
     c.knees += ev.kneeUp.length;
     c.jacks += +ev.jacked;
     c.squats += +ev.squatted;
+    c.swipes += ev.swiped.length;
     for (const k of /** @type {const} */ (['airplane', 'armsUp', 'handsHead'])) {
       const on = d.pose[k] && !(k === 'airplane' && flapping);
       this.poseEma[k] = ema(this.poseEma[k], on ? 1 : 0, dt, k === 'airplane' ? 0.2 : 0.12);

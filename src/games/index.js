@@ -1,5 +1,6 @@
 // Every game, in the order the game picker shows them: easy-to-learn exercise games first.
 import bubbleBash from './bubble-bash.js';
+import fruitSlice from './fruit-slice.js';
 import rocketJumps from './rocket-jumps.js';
 import runningRace from './running-race.js';
 import windmill from './windmill.js';
@@ -17,8 +18,11 @@ import shapeWall from './shape-wall.js';
 import mineStomp from './mine-stomp.js';
 import hotPotato from './hot-potato.js';
 import snowyPeaks from './snowy-peaks.js';
+import drumBeats from './drum-beats.js';
+import whackAMole from './whack-a-mole.js';
+import goalKeeper from './goal-keeper.js';
 
 export const GAMES = [
-  bubbleBash, rocketJumps, runningRace, windmill, frogSquats, surfHop, skyFlap, volcanoEscape, balloonBop,
-  discoStatues, copycatDance, jungleDash, starfall, snowFort, shapeWall, mineStomp, hotPotato, snowyPeaks,
+  bubbleBash, fruitSlice, rocketJumps, runningRace, windmill, frogSquats, whackAMole, surfHop, skyFlap, volcanoEscape, goalKeeper, balloonBop,
+  discoStatues, drumBeats, copycatDance, jungleDash, starfall, snowFort, shapeWall, mineStomp, hotPotato, snowyPeaks,
 ];

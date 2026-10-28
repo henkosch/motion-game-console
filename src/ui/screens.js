@@ -23,10 +23,10 @@ const PER_PAGE = 8;
 // A workout is a circuit of short games that together move the whole body: a warm-up for the arms, jumping,
 // legs, more arms, then a dance or pose game to cool down. Missing games are simply skipped.
 const CIRCUIT = [
-  ['bubble-bash', 'windmill', 'balloon-bop'],
+  ['bubble-bash', 'windmill', 'balloon-bop', 'fruit-slice'],
   ['surf-hop', 'rocket-jumps', 'jungle-dash', 'snowy-peaks'],
-  ['running-race', 'frog-squats', 'volcano-escape', 'mine-stomp'],
-  ['sky-flap', 'snow-fort', 'starfall', 'hot-potato'],
+  ['running-race', 'frog-squats', 'volcano-escape', 'mine-stomp', 'whack-a-mole', 'goal-keeper'],
+  ['sky-flap', 'snow-fort', 'starfall', 'hot-potato', 'drum-beats'],
   ['disco-statues', 'copycat-dance', 'shape-wall'],
 ];
 
@@ -45,6 +45,7 @@ export const MOVE_COUNTS = [
   ['knees', '🏃', 'knee lifts'],
   ['flaps', '🐦', 'flaps'],
   ['circles', '🔄', 'arm circles'],
+  ['swipes', '⚡', 'swipes'],
   ['throws', '☝️', 'throws'],
   ['steps', '↔️', 'steps'],
 ];
@@ -343,7 +344,7 @@ export const games = {
     if (id === 'back') return app.go('home');
     if (id === 'players') return app.go('players');
     if (id === 'prev') app.page = Math.max(0, app.page - 1);
-    else if (id === 'next') app.page = app.page + 1;
+    else if (id === 'next') app.page = Math.min(Math.ceil(GAMES.length / PER_PAGE) - 1, app.page + 1);
     else if (id.startsWith('game:')) {
       app.game = GAMES.find((d) => d.id === id.slice(5));
       app.go('howto');

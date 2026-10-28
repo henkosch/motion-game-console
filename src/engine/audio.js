@@ -130,6 +130,21 @@ export const sfx = {
   },
   miss: () => tone(300, 0.25, { type: 'triangle', to: 180, vol: 0.12 }),
   coach: () => arp([784, 988], 0.09, { type: 'sine', vol: 0.12 }),
+  slice: () => {
+    noise(0.16, { freq: 2500, to: 7000, q: 4, vol: 0.14 });
+    tone(1600, 0.08, { type: 'triangle', to: 2600, vol: 0.05 });
+  },
+  squish: () => noise(0.2, { freq: 900, to: 300, type: 'lowpass', q: 3, vol: 0.22 }),
+  whistle: () => [0, 0.16].forEach((d) => tone(2300, 0.12, { type: 'sine', to: 2500, vol: 0.1, delay: d })),
+  kick: () => tone(150, 0.3, { to: 45, vol: 0.35 }),
+  /** a drum: 0 low tom ... 3 crash cymbal */
+  drum: (n = 0) => {
+    if (n >= 2) noise(n === 3 ? 0.9 : 0.4, { freq: n === 3 ? 6000 : 8000, q: 0.6, type: n === 3 ? 'bandpass' : 'highpass', vol: 0.16 });
+    else {
+      tone(n ? 220 : 130, 0.32, { to: n ? 140 : 70, vol: 0.32 });
+      noise(0.08, { freq: 1200, q: 1, vol: 0.08 });
+    }
+  },
 };
 
 // ------------------------------------------------------------------ music

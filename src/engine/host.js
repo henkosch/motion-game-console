@@ -29,6 +29,7 @@ export const RUSH = { secs: 15, boost: 0.4, rampIn: 1.5 };
  * @property {number} circled  arm circles finished this step (0-2)
  * @property {('L'|'R')[]} kneeUp  knees lifted this step (marching / running on the spot)
  * @property {boolean} jacked  a star jump this step @property {boolean} squatted  came up from a squat this step
+ * @property {('L'|'R')[]} swiped  hands that made a fast, big sweep this step (slicing, chopping)
  * @property {boolean} ducking  in a squat / crouch now
  * @property {{armsUp:boolean, airplane:boolean, handsHead:boolean}} pose
  * @property {number} flapRate @property {number} energy @property {boolean} still @property {boolean} moving
@@ -123,7 +124,7 @@ export class GameHost {
   addPlayer(n) {
     if (!this.scores.has(n)) this.scores.set(n, 0);
     if (!this.stats.has(n)) this.stats.set(n, { goods: 0, misses: 0 });
-    if (!this.moves.has(n)) this.moves.set(n, { jumps: 0, flaps: 0, throws: 0, steps: 0, circles: 0, knees: 0, jacks: 0, squats: 0 });
+    if (!this.moves.has(n)) this.moves.set(n, { jumps: 0, flaps: 0, throws: 0, steps: 0, circles: 0, knees: 0, jacks: 0, squats: 0, swipes: 0 });
     this.coach.join(n, this.clock.t);
   }
 
@@ -207,6 +208,7 @@ export class GameHost {
         m.knees += ev.kneeUp.length;
         m.jacks += +ev.jacked;
         m.squats += +ev.squatted;
+        m.swipes += ev.swiped.length;
       }
       const tf = this.transform(slot);
       const px = slot.px.map((p) => ({ ...tf(p), v: p.v }));
@@ -235,6 +237,7 @@ export class GameHost {
         kneeUp: ev.kneeUp,
         jacked: ev.jacked,
         squatted: ev.squatted,
+        swiped: ev.swiped,
         pose: { ...b.pose },
         flapRate: b.flapRate,
         energy: b.energy,

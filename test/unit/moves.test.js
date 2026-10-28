@@ -71,6 +71,23 @@ test('dance and wave are lively; freeze ends still', () => {
   assert.ok(body.energy < 0.6, `still at the end (energy ${body.energy.toFixed(2)})`);
 });
 
+test('swipe: every slash is one swipe, and calm moves are not swipes', () => {
+  const swipes = (id, secs) => {
+    const b = new Body();
+    let n = 0;
+    for (let i = 0; i < 30; i++) b.update(synthSkeleton({ x: 960, hipY: 640, sw: 90 }), i / 30);
+    for (let i = 0; i < secs * 30; i++) {
+      const p = MOVES[id].pose(i / 30);
+      b.update(synthSkeleton({ x: 960 + (p.dx ?? 0) * 90, hipY: 640, sw: 90, ...p }), 1 + i / 30);
+      n += b.events.swiped.length;
+    }
+    return n;
+  };
+  const n = swipes('swipe', 4.8); // 3 periods = 6 slashes
+  assert.ok(n >= 5 && n <= 8, `swipes: ${n}`);
+  for (const id of ['sidestep', 'squat', 'duck']) assert.equal(swipes(id, 3), 0, id);
+});
+
 test('every move has words for the coach and an animation', () => {
   for (const m of Object.values(MOVES)) {
     assert.ok(m.tell.length > 5 && m.name && m.icon, m.id);

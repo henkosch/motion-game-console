@@ -203,6 +203,22 @@ export const MOVES = {
       return { duck: d, armL: ARM.down + d * 1.3, armR: ARM.down + d * 1.3 };
     },
   },
+  swipe: {
+    id: 'swipe',
+    name: 'Swipe',
+    tell: 'Swipe your hand fast, like a ninja sword!',
+    icon: '⚡',
+    period: 1.6,
+    pose(t) {
+      // one hand slashes from up high down across the body, fast; then it drops and rises slowly while the
+      // other hand takes its turn
+      const top = ARM.out + 0.5;
+      const arm = (u) =>
+        u < 0.1 ? top - smooth(u / 0.1) * (top + 0.5) : u < 0.3 ? -0.5 + smooth((u - 0.1) / 0.2) * (ARM.down + 0.5) : u < 0.5 ? ARM.down : ARM.down + smooth((u - 0.5) / 0.5) * (top - ARM.down);
+      const p = (t % 1.6) / 1.6;
+      return { armR: arm(p), armL: arm((p + 0.5) % 1) };
+    },
+  },
   armsUp: {
     id: 'armsUp',
     name: 'Arms up',

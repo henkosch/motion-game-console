@@ -4,6 +4,7 @@
 //   click or J: jump      D (hold): duck        A (hold): arms out (airplane)   U (hold): arms up
 //   H (hold): hands on head   F (hold): flap    T: throw (arm pump)            W (hold): wave/dance
 //   K (hold): high knees      C (hold): arm circles    S (hold): star jumps   (D down + let go = a squat)
+//   X (hold): ninja swipes
 // Extra pretend kids (?bots=N) stand in a row and copy the same moves, so several players can be tried.
 import { synthSkeleton, synthSig, ARM } from './synth.js';
 import { MOVES } from '../moves.js';
@@ -66,6 +67,7 @@ export class MouseSource {
     if (k.has('k')) p = { ...p, ...MOVES.run.pose(t) };
     if (k.has('c')) p = { ...p, ...MOVES.circle.pose(t) };
     if (k.has('s')) p = { ...p, ...MOVES.jacks.pose(t) };
+    if (k.has('x')) p = { ...p, ...MOVES.swipe.pose(t) };
     this.duck += ((k.has('d') ? 1 : 0) - this.duck) * 0.25;
     if (this.duck > 0.02) p = { ...p, duck: this.duck };
     const tj = t - this.jumpAt;

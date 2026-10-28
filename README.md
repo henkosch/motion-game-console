@@ -31,7 +31,7 @@ the room (not a bright window behind them).
 4. **Workout** (the big orange tile) plays a circuit of five short games in a row: arms to warm up, jumping,
    legs, more arms, then a dance game to cool down, with a short breather between games. At the end, a
    summary shows everyone's points, stars and every move they did (jumps, squats, star jumps, arm circles,
-   knee lifts, flaps...). **Free play** lets you pick any game.
+   knee lifts, flaps, swipes...). **Free play** lets you pick any game.
 5. **Pick a game.** A kid can point: raise a hand, the ✋ cursor follows it, and resting on a card for a
    second presses it (the ring fills).
 6. **How to play.** A character shows the move while the instructions are read out loud. The game starts by
@@ -59,14 +59,18 @@ everyone already playing keeps their place and score.
 | | Game | What you do |
 |---|---|---|
 | 🫧 | Bubble Bash | wave your hands to pop bubbles (gold ones are worth 3, bubble storms) |
+| 🍉 | Fruit Slice | swipe your hands fast like a ninja sword to slice the fruit (don't slice the bombs!) |
 | 🚀 | Rocket Star Jumps | star jumps to the beat fuel your rocket, 3-2-1 lift-off! |
 | 🏃 | Running Race | run on the spot, knees up, and jump the hurdles |
 | 🌬️ | Windmill Power | big arm circles spin your windmill and light up the house |
 | 🐸 | Frog Squats | squat down and up to hop across the lily pads, catch flies |
+| 🐹 | Whack-a-Mole | bop the moles that pop up around you (squat for the low ones, golden moles, a mole party) |
 | 🌊 | Surf Hop | jump the waves on 3-2-1 (perfect timing scores double) |
 | 🌋 | Volcano Escape | watch for the "!" and step out of the way (team hearts, lava bursts) |
+| 🧤 | Goal Keeper | save the footballs: reach up, step wide or squat low to the ring where the ball will land |
 | 🎈 | Balloon Bop | bop the balloons back up before they touch the grass |
 | 🪩 | Disco Statues | dance while the music plays, freeze like a statue when it stops |
+| 🥁 | Drum Beats | hit your drums and cymbals as the glowing notes land, on the beat |
 | 🪽 | Sky Flap | flap your arms to fly up your own sky, arms out to glide under storms |
 | 🕺 | Copycat Dance | copy the dancer's pose and hold it until your ring fills |
 | 🦜 | Jungle Dash | jump the logs, duck the parrots (3-2-1 cue over your head) |
@@ -89,7 +93,7 @@ everyone already playing keeps their place and score.
 
 **Mouse mode** (`?mouse`): the mouse moves the player (above the shoulders, their hand reaches for the
 pointer). Click or J: jump. Hold D: duck (let go: a squat), A: arms out, U: arms up, H: hands on head,
-F: flap, W: dance, K: high knees, C: arm circles, S: star jumps. T: throw. `?mouse&bots=1` adds a pretend second kid who copies the moves.
+F: flap, W: dance, K: high knees, C: arm circles, S: star jumps, X: ninja swipes. T: throw. `?mouse&bots=1` adds a pretend second kid who copies the moves.
 
 ## Settings
 

@@ -37,7 +37,7 @@ with the body ("Flap your arms to fly up!"), not rules jargon.
 | `rng()` | seeded random 0..1: use it instead of Math.random (tests replay rounds) |
 | `lane(n)` | `{x0, x1, cx, w}` of player n's lane (the whole screen in shared games) |
 | `slots()` | how many player lanes there are (lane games) |
-| `sfx` | sounds: `pop gold score star bonk hit boom splash whoosh boing flap throw splat freeze wobble tick warn cheer miss` |
+| `sfx` | sounds: `pop gold score star bonk hit boom splash whoosh boing flap throw splat freeze wobble tick warn cheer miss slice squish whistle kick`, and `drum(n)` (0 low tom, 1 high tom, 2 hi-hat, 3 crash) |
 | `report` | how a game tells the console what happened (below) |
 | `fx` | `burst(x, y, color, count?)` sparkles, `pop(text, x, y, color?)` floating words, `shake(k?)` |
 
@@ -69,7 +69,8 @@ return {
 hands [{x,y,r,side,seen}], sh {x,y}, hip {x,y}, lane, airborne, ducking (also: in a squat), jumped (this
 step), landed, flapped (this step), pumped (['L'|'R'] this step), step (-1/0/1 this step), circled (arm
 circles finished this step, 0-2), kneeUp (['L'|'R'] knees lifted this step: marching/running on the spot),
-jacked (a star jump this step), squatted (came back up from a squat this step), pose {armsUp, airplane,
+jacked (a star jump this step), squatted (came back up from a squat this step), swiped (['L'|'R'] hands that
+made a fast, big sweep this step), pose {armsUp, airplane,
 handsHead}, flapRate (flaps/s), energy (body speed, ~0 still, >1.5 moving), still, moving, reachUp, score`.
 
 Detection is forgiving on purpose (bent elbows, small flaps, half squats all count): never demand a precise
