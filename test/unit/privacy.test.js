@@ -19,7 +19,8 @@ const files = [];
 test('no game code talks to the network', () => {
   const banned = [/\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /sendBeacon/, /RTCPeerConnection/, /EventSource/, /https?:\/\//];
   for (const f of files) {
-    const src = fs.readFileSync(f, 'utf8');
+    // the SVG namespace is a name written like an address, not something that is ever fetched
+    const src = fs.readFileSync(f, 'utf8').replaceAll("'http://www.w3.org/2000/svg'", "''");
     for (const re of banned) assert.ok(!re.test(src), `${path.relative(root, f)} matches ${re}`);
   }
 });

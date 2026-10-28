@@ -12,11 +12,14 @@ import { setVoiceEnabled, hush, speaking } from './engine/speech.js';
 import { Menu } from './ui/menu.js';
 import { SCREENS, drawHandCursor } from './ui/screens.js';
 import { W, H, text } from './ui/theme.js';
+import { fixEmoji } from './ui/emoji-fix.js';
 
 const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('screen'));
 const g = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
 const video = /** @type {HTMLVideoElement} */ (document.getElementById('camera'));
 const params = new URLSearchParams(location.search);
+// Safari may not draw colour emoji in the canvas: then they are drawn as little pictures instead
+const emojiPictures = fixEmoji(g, params.get('emoji') === 'images');
 
 const app = {
   canvas,
@@ -44,6 +47,7 @@ const app = {
   keys: [],
   pointer: null,
   debug: params.has('debug'),
+  emojiPictures,
   cameraName: '',
 
   go(name, arg) {
@@ -213,7 +217,7 @@ function draw() {
     const s = app.source;
     const lines = [
       `${app.state}  tracker: ${s?.engine ?? '-'} ${s?.model ?? ''}  ${s?.fps ?? 0} fps  ${Math.round(s?.roundTrip ?? 0)} ms`,
-      `slots: ${app.roster.slots.map((sl) => `${sl.n}:${sl.state}`).join(' ')}  others: ${app.roster.others.length}  bystanders: ${app.roster.tracks.length}`,
+      `slots: ${app.roster.slots.map((sl) => `${sl.n}:${sl.state}`).join(' ')}  others: ${app.roster.others.length}  bystanders: ${app.roster.tracks.length}  emoji: ${app.emojiPictures ? 'pictures' : 'font'}`,
     ];
     lines.forEach((l, i) => text(g, l, 20, H - 60 + i * 30, { size: 22, align: 'left', weight: 600 }));
   }
