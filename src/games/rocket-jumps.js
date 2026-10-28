@@ -4,6 +4,7 @@
 // blasts off into space in a puff of smoke (bonus points) and a new, slightly thirstier rocket rolls in. Half-way
 // the sky turns to space (planets, twinkly stars) and comets whizz past: while one is crossing your lane every
 // star jump is DOUBLE fuel. Alone, a monkey in the ground crew does star jumps to the beat with you.
+import { text } from '../ui/theme.js';
 import { rand, clamp } from './kit.js';
 import { drawMonkey } from './monkey.js';
 
@@ -656,18 +657,8 @@ function starShape(g, x, y, r, color, t) {
   g.restore();
 }
 
-function label(g, text, x, y, size, fill, edge) {
-  g.save();
-  g.font = `900 ${Math.round(size)}px ${FONT}`;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.lineJoin = 'round';
-  g.lineWidth = Math.max(6, size * 0.18);
-  g.strokeStyle = edge;
-  g.strokeText(text, x, y);
-  g.fillStyle = fill;
-  g.fillText(text, x, y);
-  g.restore();
+function label(g, s, x, y, size, fill, edge) {
+  text(g, s, x, y, { size: Math.round(size), color: fill, stroke: edge, weight: 900 }); // emoji-safe outline
 }
 
 function badge(g, x, y, r, text, color) {

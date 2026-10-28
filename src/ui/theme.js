@@ -52,15 +52,48 @@ export function text(ctx, s, x, y, o = {}) {
     const w = ctx.measureText(s).width;
     if (w > o.maxW) ctx.font = `${o.weight ?? 800} ${Math.floor((size * o.maxW) / w)}px ${UI.font}`;
   }
-  if (o.stroke !== null) {
+  const outline = o.stroke !== null;
+  if (outline) {
     ctx.lineJoin = 'round';
     ctx.lineWidth = Math.max(4, size * 0.16);
     ctx.strokeStyle = o.stroke ?? 'rgba(10, 12, 40, 0.85)';
-    ctx.strokeText(s, x, y);
   }
   ctx.fillStyle = o.color ?? UI.text;
-  ctx.fillText(s, x, y);
+  const runs = outline ? splitEmoji(s) : null;
+  if (!runs || runs.length === 1 && !runs[0].emoji) {
+    if (outline) ctx.strokeText(s, x, y);
+    ctx.fillText(s, x, y);
+  } else {
+    // Emoji are drawn without the outline: some browsers (Safari) outline the emoji picture itself, which
+    // smudges it. Each run is placed where it would be in the whole string.
+    const widths = runs.map((r) => ctx.measureText(r.text).width);
+    const total = widths.reduce((a, w) => a + w, 0);
+    const align = ctx.textAlign;
+    let at = align === 'center' ? x - total / 2 : align === 'right' || align === 'end' ? x - total : x;
+    ctx.textAlign = 'left';
+    runs.forEach((r, i) => {
+      if (!r.emoji) ctx.strokeText(r.text, at, y);
+      ctx.fillText(r.text, at, y);
+      at += widths[i];
+    });
+  }
   ctx.restore();
+}
+
+const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3|\uFE0F/u;
+const segmenter = globalThis.Intl?.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+
+/** A string split into runs of emoji and plain text. */
+export function splitEmoji(s) {
+  const graphemes = segmenter ? [...segmenter.segment(s)].map((g) => g.segment) : Array.from(s);
+  const runs = [];
+  for (const g of graphemes) {
+    const emoji = EMOJI.test(g);
+    const last = runs[runs.length - 1];
+    if (last && last.emoji === emoji) last.text += g;
+    else runs.push({ text: g, emoji });
+  }
+  return runs;
 }
 
 /** Emoji drawn as a picture (no outline). */

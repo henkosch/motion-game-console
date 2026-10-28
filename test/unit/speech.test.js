@@ -20,3 +20,54 @@ test('without one: Lekha (reads English with an Indian accent), then a gentle fe
 test('online voices are never used, even Indian English ones', () => {
   assert.equal(chooseVoice([v('Google English (India)', 'en-IN', false), v('Microsoft Neerja Online (Natural) - English (India)', 'en-IN', false)]), null);
 });
+
+// A pretend speech engine that behaves like Safari's: speaking right after cancel() is the bug we avoid, and
+// it can "forget" to end an utterance (we unstick it ourselves).
+function fakeSynth() {
+  const log = [];
+  const synth = {
+    lastCancel: -1,
+    speaking: false,
+    getVoices: () => [{ name: 'Tara', lang: 'en-IN', localService: true }],
+    addEventListener() {},
+    resume() {},
+    cancel() {
+      synth.lastCancel = performance.now();
+      synth.speaking = true; // Safari can leave this stuck on
+      log.push('cancel');
+    },
+    speak(u) {
+      log.push({ text: u.text, sinceCancel: performance.now() - synth.lastCancel, u });
+    },
+  };
+  return { synth, log };
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+test('speech keeps its own queue: never speaks straight after a cancel, keeps only the newest waiting line', async () => {
+  const { synth, log } = fakeSynth();
+  globalThis.speechSynthesis = synth;
+  globalThis.SpeechSynthesisUtterance = class {
+    constructor(text) {
+      this.text = text;
+    }
+  };
+  const sp = await import(`../../src/engine/speech.js?fake=${Date.now()}`);
+  sp.say('one');
+  assert.equal(log.at(-1).text, 'one');
+  assert.equal(sp.speaking(), true);
+  sp.say('two');
+  sp.say('three'); // replaces "two": only the newest waiting line is kept
+  log.at(-1).u.onend();
+  await wait(100);
+  assert.equal(log.at(-1).text, 'three', 'the newest waiting line is said next');
+  sp.say('now!', { interrupt: true });
+  assert.equal(log.at(-1), 'cancel');
+  await wait(250);
+  const said = log.at(-1);
+  assert.equal(said.text, 'now!');
+  assert.ok(said.sinceCancel >= 120, `waited after cancel (${said.sinceCancel.toFixed(0)} ms)`);
+  said.u.onend();
+  assert.equal(sp.speaking(), false, 'not "speaking" just because the browser says so');
+  sp.hush();
+});
