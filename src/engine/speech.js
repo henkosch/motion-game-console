@@ -6,11 +6,13 @@ let enabled = true;
 let picked = false;
 
 // A soft, female Indian English voice first. Apple: Tara, Isha, Veena, Sangeeta; Windows: Heera, Neerja, Kajal.
-// Lekha is a Hindi voice that reads English with an Indian accent. Then other gentle female English voices,
-// then male Indian English voices, then whatever English voice there is.
+// Then other gentle female English voices, then male Indian English voices, then whatever English voice there is.
+// Never a Hindi voice such as Lekha (all Chrome offers on a Mac without Tara): it reads the numbers in Hindi.
 const FEMALE_IN = ['Tara', 'Isha', 'Veena', 'Sangeeta', 'Microsoft Heera', 'Microsoft Neerja', 'Microsoft Kajal', 'Heera', 'Neerja', 'Kajal'];
 const MALE_IN = ['Rishi', 'Aman', 'Ravi', 'Prabhat', 'Hemant', 'Madhur', 'Microsoft Ravi', 'Microsoft Prabhat'];
 const FEMALE_OTHER = ['Samantha', 'Karen', 'Moira', 'Tessa', 'Fiona', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira'];
+// Apple's joke voices, which Chrome lists among the English ones
+const NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/;
 
 /**
  * The voice to use from those the browser offers. Only voices built into this computer (localService).
@@ -19,13 +21,12 @@ const FEMALE_OTHER = ['Samantha', 'Karen', 'Moira', 'Tessa', 'Fiona', 'Microsoft
 export function chooseVoice(voices) {
   const local = voices.filter((v) => v.localService);
   const named = (names, list) => names.map((n) => list.find((v) => v.name === n || v.name.startsWith(`${n} `))).find(Boolean);
-  const english = local.filter((v) => /^en/i.test(v.lang));
+  const english = local.filter((v) => /^en/i.test(v.lang) && !NOVELTY.test(v.name));
   const indian = english.filter((v) => /^en[-_]IN/i.test(v.lang));
   const isMale = (v) => MALE_IN.some((n) => v.name === n || v.name.startsWith(`${n} `));
   return (
     named(FEMALE_IN, indian) ??
     indian.find((v) => !isMale(v)) ??
-    named(['Lekha'], local) ??
     named(FEMALE_OTHER, english) ??
     indian[0] ??
     english[0] ??

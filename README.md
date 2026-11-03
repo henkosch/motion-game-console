@@ -110,8 +110,8 @@ in this browser only.
 - **Slow:** close other tabs and apps. The console switches to a lighter body tracker by itself when the
   computer is slow.
 - **The voice:** a soft female Indian English voice is used when the computer has one (on a Mac: Tara,
-  Isha or Veena; in Chrome usually Lekha, which reads English with an Indian accent; on Windows: Heera), and
-  only voices installed on this computer, never online ones. To add more, on a Mac: System Settings,
+  Isha or Veena; on Windows: Heera), and only voices installed on this computer, never online ones. Chrome on a
+  Mac doesn't offer Tara, so there it uses Samantha; for the Indian voice, play in Safari. To add more, on a Mac: System Settings,
   Accessibility, Spoken Content, System voice, Manage Voices, English (India).
 
 ## For developers

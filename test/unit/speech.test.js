@@ -11,8 +11,11 @@ test('a female Indian English voice is chosen first (this Mac: Tara over Rishi a
   assert.equal(chooseVoice([v('Microsoft Ravi - English (India)', 'en-IN'), v('Microsoft Heera - English (India)', 'en-IN')]).name, 'Microsoft Heera - English (India)');
 });
 
-test('without one: Lekha (reads English with an Indian accent), then a gentle female voice, then any English', () => {
-  assert.equal(chooseVoice([v('Rishi', 'en-IN'), v('Lekha', 'hi-IN'), v('Samantha', 'en-US')]).name, 'Lekha');
+test('without one: a gentle female voice, then a male Indian one, then any English; never Hindi or joke voices', () => {
+  // Chrome on a Mac: no Tara, but Rishi, Lekha (Hindi, reads numbers in Hindi) and Samantha
+  assert.equal(chooseVoice([v('Rishi', 'en-IN'), v('Lekha', 'hi-IN'), v('Samantha', 'en-US')]).name, 'Samantha');
+  assert.equal(chooseVoice([v('Lekha', 'hi-IN'), v('Albert', 'en-US'), v('Bad News', 'en-US'), v('Daniel', 'en-GB')]).name, 'Daniel');
+  assert.equal(chooseVoice([v('Lekha', 'hi-IN')]), null);
   assert.equal(chooseVoice([v('Rishi', 'en-IN'), v('Samantha', 'en-US')]).name, 'Samantha');
   assert.equal(chooseVoice([v('Rishi', 'en-IN'), v('Daniel', 'en-GB')]).name, 'Rishi');
 });
