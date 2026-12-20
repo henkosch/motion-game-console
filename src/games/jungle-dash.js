@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Jungle Dash: a jungle path. Logs roll along the ground (JUMP over them) and parrots swoop in at head height
 // (DUCK under them). Each player sees a 3-2-1 count above their head with a big arrow showing which way to go:
 // right on time is PERFECT (2 points), in time is NICE (1), and a miss is a silly BONK. At sunset (half-way)
@@ -12,8 +13,8 @@ const DUCK_HALF = 0.15; // you must be down while the bird is within this many s
 const CUE_JUMP = 0.45; // the count turns into JUMP! / DUCK! this long before it arrives
 const CUE_DUCK = 0.6;
 const LOOK = {
-  log: { move: 'jump', word: 'UGORJ!', dir: -1, hot: '#ff8a00' },
-  bird: { move: 'duck', word: 'BUKJ LE!', dir: 1, hot: '#8e5cff' },
+  log: { move: 'jump', word: 'JUMP!', dir: -1, hot: '#ff8a00' },
+  bird: { move: 'duck', word: 'DUCK!', dir: 1, hot: '#8e5cff' },
 };
 
 /** A chunky arrow pointing up (dir -1) or down (dir 1), with a white outline so it reads on anything. */
@@ -44,11 +45,11 @@ function arrow(g, x, y, size, dir, color) {
 
 export default {
   id: 'jungle-dash',
-  title: 'Dzsungelfutás',
+  title: 'Jungle Dash',
   icon: '🦜',
   color: '#2bb673',
   moves: ['jump', 'duck'],
-  howto: ['Rönkök gurulnak feléd. Ugord át őket!', 'Madár repül feléd? Bukj le!', 'Figyeld a nyilat és a visszaszámlálást!'],
+  howto: ['Logs roll along the jungle path: JUMP over them!', 'Birds swoop at your head: DUCK down low!', 'Watch the arrow and the 3, 2, 1 above you.'],
   layout: 'shared',
   hearts: 0,
   stars: [20, 45, 75],
@@ -130,12 +131,12 @@ export default {
         perfect = ok && when >= 0.1 && when <= 0.9;
       }
       if (ok) {
-        ctx.report.score(p.n, perfect ? 2 : 1, x, y, perfect ? 'TÖKÉLETES!' : o.kind === 'log' ? 'SZÉP UGRÁS!' : 'ÜGYESEN LEBÚJTÁL!');
+        ctx.report.score(p.n, perfect ? 2 : 1, x, y, perfect ? tr('PERFECT!') : o.kind === 'log' ? tr('NICE JUMP!') : tr('NICE DUCK!'));
         if (o.kind === 'log') ctx.sfx.boing();
         else ctx.sfx.whoosh();
         st.result = { text: perfect ? '⭐' : '👍', until: t + 0.8 };
       } else {
-        const label = o.kind === 'log' ? pick(rng, ['KOPP!', 'Kopp! Hoppá!', 'Megbotlottál! KOPP!']) : pick(rng, ['KOPP! Csip-csip!', 'Tollak! KOPP!', 'Madárölelés! KOPP!']);
+        const label = o.kind === 'log' ? pick(rng, [tr('BONK!'), tr('Bonk! Oopsie!'), tr('Tripped! BONK!')]) : pick(rng, [tr('BONK! Tweet!'), tr('Feathers! BONK!'), tr('Bird hug! BONK!')]);
         ctx.report.miss(p.n, LOOK[o.kind].move, x, y, label);
         ctx.sfx.bonk();
         o.bonkAt = t;
@@ -152,7 +153,7 @@ export default {
         if (!sunset && ctx.progress() >= 0.5) {
           sunset = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Alkonyodik! Jönnek a denevérek!', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(tr('Sunset! Here come the bats!'), W / 2, H * 0.3, '#ffd23f');
         }
         for (const p of players) {
           const st = state(p.n);
@@ -415,7 +416,7 @@ export default {
           if (!o || e > 3 || e < -0.1) continue;
           const look = LOOK[o.kind];
           const hot = e < (o.kind === 'log' ? CUE_JUMP : CUE_DUCK);
-          const label = hot ? look.word : String(Math.ceil(e));
+          const label = hot ? tr(look.word) : String(Math.ceil(e));
           g.save();
           g.translate(x, y);
           const k = hot ? 1.15 + 0.1 * Math.sin(t * 25) : 1;

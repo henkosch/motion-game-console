@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Drawing the coach's tip: a card at the top of the screen in the player's colour, with a little character
 // doing the move, the player's name and what to do. Also the big demo on the How-to card.
 import { MOVES } from '../moves.js';
@@ -51,10 +52,10 @@ export function drawTip(ctx, tip, t) {
   const m = MOVES[tip.move];
   if (tip.praised) {
     emoji(ctx, '🌟', x + 340, y + 96 + h / 2, 90);
-    text(ctx, `Ügyes vagy, ${look.name}!`, x + 400, y + 96 + h / 2, { size: 72, align: 'left', color: '#1f8a4c', stroke: null });
+    text(ctx, tr('Great, {0}!', tr(look.name)), x + 400, y + 96 + h / 2, { size: 72, align: 'left', color: '#1f8a4c', stroke: null });
   } else {
-    text(ctx, `${look.name} játékos`, x + 300, y + 96 + 62, { size: 46, align: 'left', color: look.dark, stroke: null });
-    wrap(ctx, m?.tell ?? 'Próbáld így!', x + 300, y + 96 + 130, w - 330, 52, '#1b1b3a');
+    text(ctx, tr('{0} player:', tr(look.name)), x + 300, y + 96 + 62, { size: 46, align: 'left', color: look.dark, stroke: null });
+    wrap(ctx, tr(m?.tell ?? 'Try this!'), x + 300, y + 96 + 130, w - 330, 52, '#1b1b3a');
   }
   ctx.restore();
 }

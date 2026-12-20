@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Balloon Bop: a party in the park. Balloons float down slowly; bop them back up with your hands (or a
 // jump with your head!) before they touch the grass and POP. Every bop is a point, golden balloons are worth 3,
 // and more balloons join the party as the round goes on. Half-way through the beach balls arrive: heavier,
@@ -19,11 +20,11 @@ const ema = (prev, v, dt, tau) => prev + (v - prev) * (1 - Math.exp(-dt / tau));
 
 export default {
   id: 'balloon-bop',
-  title: 'Lufipattogtató',
+  title: 'Balloon Bop',
   icon: '🎈',
   color: '#ff5d73',
   moves: ['hitUp', 'reach'],
-  howto: ['Lufik szállnak le a buliban.', 'Üsd fel őket a kezeddel!', "Ne hagyd, hogy a fűre essenek!"],
+  howto: ['Balloons float down at the party.', 'Bop them back up with your hands!', "Don't let them touch the grass!"],
   layout: 'shared',
   hearts: 0,
   stars: [20, 45, 80],
@@ -83,7 +84,7 @@ export default {
       b.vy = -Math.sqrt(2 * look.grav * Math.max(60, b.y - apex));
       b.vx = clamp(((b.x - from.x) / p.s) * 160, -260, 260) + rand(rng, -40, 40);
       b.cool = COOL;
-      const label = b.kind === 'gold' ? 'ARANY! +3' : b.kind === 'ball' ? 'Patt! +2' : pick(rng, ['Hopp! +1', 'Puff! +1', 'Fel! +1']);
+      const label = b.kind === 'gold' ? tr('GOLD! +3') : b.kind === 'ball' ? tr('Boing! +2') : pick(rng, [tr('Bop! +1'), tr('Boop! +1'), tr('Up! +1')]);
       ctx.report.score(p.n, look.pts, b.x, b.y - b.r - 30, label);
       ctx.fx.burst(b.x, b.y + b.r * 0.6, b.kind === 'gold' ? '#ffd23f' : b.color, b.kind === 'plain' ? 8 : 16);
       if (b.kind === 'gold') ctx.sfx.gold();
@@ -100,7 +101,7 @@ export default {
         if (!beach && ctx.progress() >= 0.5) {
           beach = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Strandlabdák! Gyorsabban esnek!', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(tr('Beach balls! They fall faster!'), W / 2, H * 0.3, '#ffd23f');
         }
         // how fast each hand and head is moving
         for (const p of players) {
@@ -176,7 +177,7 @@ export default {
           if (b.popped || b.y + b.r * 1.15 < floor + 20) continue;
           b.popped = true;
           const p = nearest(players, b.x);
-          const label = b.kind === 'ball' ? pick(rng, ['Pattogj csak!', 'Elgurult!']) : pick(rng, ['PUKK!', 'Pukk! Hoppá!', 'BUMM! Hihi!']);
+          const label = b.kind === 'ball' ? pick(rng, [tr('Bouncy-bounce!'), tr('Rolling away!')]) : pick(rng, [tr('POP!'), tr('Pop! Oopsie!'), tr('BANG! Hee hee!')]);
           if (p && p.state === 'active') ctx.report.miss(p.n, 'hitUp', b.x, floor - 140, label);
           if (b.kind === 'ball') {
             b.vx = (b.x < W / 2 ? -1 : 1) * 700;

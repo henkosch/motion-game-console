@@ -4,10 +4,10 @@ export const W = 1920;
 export const H = 1080;
 
 export const PLAYER = [
-  { color: '#ff5d73', dark: '#b8304a', light: '#ffc2cc', name: 'Piros', ears: 'cat' },
-  { color: '#3fb6ff', dark: '#1f6fae', light: '#bfe6ff', name: 'Kék', ears: 'bear' },
-  { color: '#ffc93c', dark: '#b8860b', light: '#fff0bf', name: 'Sárga', ears: 'bunny' },
-  { color: '#5ee08a', dark: '#24955a', light: '#c9f7d7', name: 'Zöld', ears: 'fox' },
+  { color: '#ff5d73', dark: '#b8304a', light: '#ffc2cc', name: 'Red', ears: 'cat' },
+  { color: '#3fb6ff', dark: '#1f6fae', light: '#bfe6ff', name: 'Blue', ears: 'bear' },
+  { color: '#ffc93c', dark: '#b8860b', light: '#fff0bf', name: 'Yellow', ears: 'bunny' },
+  { color: '#5ee08a', dark: '#24955a', light: '#c9f7d7', name: 'Green', ears: 'fox' },
 ];
 
 export const UI = {

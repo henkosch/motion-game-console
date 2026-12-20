@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Starfall: on a starry night, little stars drift down from the sky and twinkle right next to you for a
 // few seconds: reach out and touch them (gold stars are worth 3). Now and then a meteor comes: a "!" and a
 // red ring on the ground show where it will land, so step out of the way. Half-way through there's a
@@ -18,11 +19,11 @@ const hitHalf = (s) => 70 + 0.45 * s;
 
 export default {
   id: 'starfall',
-  title: 'Csillaghullás',
+  title: 'Starfall',
   icon: '⭐',
   color: '#7b61ff',
   moves: ['reach', 'sidestep'],
-  howto: ['Csillagok hullanak az égből.', 'Nyújtózz, és érintsd meg őket!', 'Felkiáltójelet látsz? Térj ki a meteor elől!'],
+  howto: ['Stars twinkle down from the sky.', 'Reach out and touch them!', 'If you see a ! sign, step away from the meteor!'],
   layout: 'shared',
   hearts: 5,
   stars: [50, 125, 175],
@@ -84,7 +85,7 @@ export default {
         if (shower() && !showerSaid) {
           showerSaid = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Csillagzápor!', W / 2, H * 0.3, '#fff27a');
+          ctx.fx.pop(tr('Star shower!'), W / 2, H * 0.3, '#fff27a');
         }
 
         // stars: a steady sprinkle around every player, lots more during the shower
@@ -126,7 +127,7 @@ export default {
             streak.set(p.n, k);
             const bonus = k % 5 === 0 ? 2 : 0;
             const pts = (s.gold ? 3 : 1) + bonus;
-            ctx.report.score(p.n, pts, s.x, s.y - s.r, bonus ? `Zsinórban ${k}! +${pts}` : s.gold ? 'ARANY! +3' : '+1');
+            ctx.report.score(p.n, pts, s.x, s.y - s.r, bonus ? tr('{0} in a row! +{1}', k, pts) : s.gold ? tr('GOLD! +3') : '+1');
             ctx.fx.burst(s.x, s.y, s.gold ? '#ffd23f' : s.color, s.gold ? 24 : 12);
             if (s.gold) ctx.sfx.gold();
             else ctx.sfx.star();
@@ -175,11 +176,11 @@ export default {
           for (const p of live) {
             if (under(m, p)) {
               ctx.report.hit(p.n, p.head.x, p.head.y);
-              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, 'KOPP!');
+              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, tr('BONK!'));
               ctx.sfx.bonk();
               dizzy.set(p.n, t + 1.2);
             } else if (m.threat.has(p.n)) {
-              ctx.report.good(p.n, p.head.x, p.head.y - p.s * 1.3, 'HUSS!');
+              ctx.report.good(p.n, p.head.x, p.head.y - p.s * 1.3, tr('WHOOSH!'));
             }
           }
         }

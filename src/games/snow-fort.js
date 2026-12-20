@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Snow Fort: everyone has a snow fort in their own lane. Your snowball packs itself; when it says THROW!,
 // put your hand down low and throw it up high to lob it at the next fort. A hit gives the other player a funny
 // carrot nose, a snow hat, a snowy beard or snowy ear-muffs (being hit never costs anything) and points to the
@@ -15,11 +16,11 @@ const FONT = '"Arial Rounded MT Bold","Trebuchet MS",sans-serif';
 
 export default {
   id: 'snow-fort',
-  title: 'Hóvár',
+  title: 'Snow Fort',
   icon: '☃️',
   color: '#7ec8ff',
   moves: ['pump'],
-  howto: ['Mindenkinek van egy hóvára!', 'Ha azt látod, hogy DOBD, engedd le a kezed,', 'majd lendítsd fel magasra!'],
+  howto: ['Everyone has a snow fort!', 'When it says THROW, put your hand down low...', 'then throw it up high!'],
   layout: 'columns',
   hearts: 0,
   stars: [40, 75, 105],
@@ -96,7 +97,7 @@ export default {
         // the monkey's snowball: decorations only, never a cost
         const s = state(b.target.n);
         addDecor(s.decor, false);
-        ctx.fx.pop('Huncut majom! 🐒', at.x, at.y - 80, '#ffd23f');
+        ctx.fx.pop(tr('Cheeky monkey! 🐒'), at.x, at.y - 80, '#ffd23f');
         return;
       }
       if (b.target.kind === 'player') {
@@ -119,7 +120,7 @@ export default {
       const snow = target.kind === 'snowman';
       const pts = (s.golden ? 3 : 1) + (snow ? 2 : 0);
       ctx.report.score(p.n, pts);
-      const label = snow ? `Hóember! +${pts}` : s.golden ? `Arany! +${pts}` : 'PLACC! +1';
+      const label = snow ? tr('Snowman! +{0}', pts) : s.golden ? tr('Golden! +{0}', pts) : tr('SPLAT! +1');
       const aim = aimAt(target, players);
       balls.push({ x0: hand.x, y0: hand.y, x: hand.x, y: hand.y, tx: aim.x, ty: aim.y, t0: ctx.t(), golden: s.golden, target, color: p.color, label });
       ctx.sfx.throw();
@@ -136,7 +137,7 @@ export default {
           twist = true;
           nextSnowman = t + 3;
           ctx.sfx.cheer();
-          ctx.fx.pop('Arany hógolyók! ⭐', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(tr('Golden snowballs! ⭐'), W / 2, H * 0.3, '#ffd23f');
         }
         // each player: pack a snowball, then a THROW! window
         for (const p of players) {
@@ -155,7 +156,7 @@ export default {
           } else if (p.pumped.length) {
             throwBall(p, p.pumped[0], players);
           } else if (t - s.readyAt > s.win) {
-            ctx.report.miss(p.n, 'pump', p.head.x, p.head.y - p.s * 1.8, alone ? 'A majom elbújt!' : 'Brrr, elolvadt!');
+            ctx.report.miss(p.n, 'pump', p.head.x, p.head.y - p.s * 1.8, alone ? tr('The monkey hid!') : tr('Brrr, it melted!'));
             ctx.fx.burst(p.head.x, p.head.y - p.s * 1.6, '#bfe6ff', 12);
             s.phase = 'pack';
             s.pack = 0;
@@ -208,7 +209,7 @@ export default {
           const dir = rng() < 0.5 ? 1 : -1;
           snowman = { x: dir > 0 ? -180 : W + 180, dir, sp: 230 * Math.min(1.5, level), hits: 0, wob: 0 };
           ctx.sfx.whoosh();
-          ctx.fx.pop('Hóember! Találd el! +3', W / 2, H * 0.3, '#ffffff');
+          ctx.fx.pop(tr('Snowman! Hit it! +3'), W / 2, H * 0.3, '#ffffff');
         }
         if (snowman) {
           snowman.x += snowman.dir * snowman.sp * dt;
@@ -280,7 +281,7 @@ export default {
           });
           if (winding) shinyBall(g, m.hands[1].x, m.hands[1].y - 10, 24, 'rgba(235,245,255,1)');
           drawDecor(g, m.head, monkey.decor, t);
-          if (ready && !hit && monkey.up > 0.6) speech(g, 'Bibí!', monkey.x - 1.4 * monkey.s, m.head.y - 1.2 * monkey.s);
+          if (ready && !hit && monkey.up > 0.6) speech(g, tr('Nyah nyah!'), monkey.x - 1.4 * monkey.s, m.head.y - 1.2 * monkey.s);
           fort(g, monkey.x, Math.min(420, monkey.s * 4.6), floor, '#8a5a33', t);
           g.restore();
         }
@@ -385,7 +386,7 @@ export default {
           g.fillText('☝️', 0, -26);
           g.font = `900 38px ${FONT}`;
           g.fillStyle = '#1b1b3a';
-          g.fillText('DOBD!', 0, 30);
+          g.fillText(tr('THROW!'), 0, 30);
           g.restore();
         }
       },

@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Hot Potato: in a sunny park, everyone on their own picnic blanket. A fizzing cartoon bomb drops
 // onto someone's head ("!" first); put your hand down low and throw it up high to lob it to the next blanket.
 // Every throw scores (a quick one scores 2). The fuse burns down where everyone can see it, the bomb flashes red
@@ -17,11 +18,11 @@ const FONT = '"Arial Rounded MT Bold","Trebuchet MS",sans-serif';
 
 export default {
   id: 'hot-potato',
-  title: 'Forró krumpli',
+  title: 'Hot Potato',
   icon: '💣',
   color: '#ff8c42',
   moves: ['pump'],
-  howto: ['Egy mókás bomba pottyan a fejedre!', 'Engedd le a kezed, majd lendítsd fel,', 'hogy továbbadd, mielőtt felrobban!'],
+  howto: ['A silly bomb lands on your head!', 'Put your hand down low, then throw it up high...', 'to pass it on before it goes BOOM!'],
   layout: 'columns',
   hearts: 0,
   stars: [30, 52, 75],
@@ -104,10 +105,10 @@ export default {
       if (b.holder === 'M') {
         // the monkey got sooty: a little bonus for whoever threw it there
         const p = players.find((q) => q.n === b.last);
-        if (p && p.state === 'active') ctx.report.score(p.n, 2, b.x, b.y - 80, 'Kormos majom! +2');
+        if (p && p.state === 'active') ctx.report.score(p.n, 2, b.x, b.y - 80, tr('Sooty monkey! +2'));
       } else {
         const p = players.find((q) => q.n === b.holder);
-        if (p && p.state === 'active') ctx.report.miss(p.n, 'pump', p.head.x, p.head.y - p.s * 2.2, 'BUMM! Kormos lettél!');
+        if (p && p.state === 'active') ctx.report.miss(p.n, 'pump', p.head.x, p.head.y - p.s * 2.2, tr('BOOM! Sooty!'));
       }
     }
 
@@ -119,7 +120,7 @@ export default {
         if (!twist && ctx.progress() >= 0.5) {
           twist = true;
           ctx.sfx.cheer();
-          ctx.fx.pop(actives.length >= 3 ? 'Két bomba! Arany is van!' : 'Aranybombák! Még 1 pont!', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(actives.length >= 3 ? tr('Two bombs! Golden ones too!') : tr('Golden bombs! +1 more!'), W / 2, H * 0.3, '#ffd23f');
           if (actives.length >= 3) dropAt = Math.min(dropAt, t + 1);
         }
         // the monkey joins a kid who plays alone
@@ -186,7 +187,7 @@ export default {
             if (p.pumped.length && t - b.landedAt > 0.15 && b.fuse > 0) {
               const quick = t - b.landedAt < QUICK;
               const pts = (quick ? 2 : 1) + (b.golden ? 1 : 0);
-              ctx.report.score(p.n, pts, p.head.x, p.head.y - p.s * 2.4, quick ? `Forró krumpli! +${pts}` : `+${pts}`);
+              ctx.report.score(p.n, pts, p.head.x, p.head.y - p.s * 2.4, quick ? tr('Hot potato! +{0}', pts) : `+${pts}`);
               const to = nextAfter(p.n, players);
               if (to !== null) pass(b, to, players, p.n);
               continue;
@@ -355,7 +356,7 @@ export default {
           g.fillText('☝️', 0, -24);
           g.font = `900 36px ${FONT}`;
           g.fillStyle = hot ? '#ffffff' : '#1b1b3a';
-          g.fillText('DOBD!', 0, 28);
+          g.fillText(tr('THROW!'), 0, 28);
           g.restore();
         }
       },
@@ -481,9 +482,9 @@ function kaboom(g, x, y, u, t) {
     g.textBaseline = 'middle';
     g.lineWidth = 10;
     g.strokeStyle = '#7a2b00';
-    g.strokeText('BUMM!', 0, 4);
+    g.strokeText(tr('BOOM!'), 0, 4);
     g.fillStyle = '#ffffff';
-    g.fillText('BUMM!', 0, 4);
+    g.fillText(tr('BOOM!'), 0, 4);
   } else {
     const k = (u - 0.5) * 2;
     g.globalAlpha = 1 - k;

@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Surf Hop: waves roll along the beach. Each player sees a 3-2-1 count above their head; jump when it says
 // JUMP! A jump right on time is PERFECT (2 points), a jump while the wave passes is NICE (1). Later in the
 // round the waves come faster and sometimes in pairs.
@@ -8,11 +9,11 @@ const WINDOW_LATE = 0.2;
 
 export default {
   id: 'surf-hop',
-  title: 'Hullámugrás',
+  title: 'Surf Hop',
   icon: '🌊',
   color: '#00b4d8',
   moves: ['jump'],
-  howto: ['Hullámok érkeznek a partra.', 'Figyeld a számokat a fejed fölött,', 'aztán ugord át a hullámot!'],
+  howto: ['Waves roll along the beach.', 'Watch the 3, 2, 1 above your head...', 'then JUMP over the wave!'],
   layout: 'shared',
   hearts: 0,
   stars: [12, 28, 45],
@@ -62,11 +63,11 @@ export default {
             const when = t - WINDOW_LATE - jumpedAt; // how long before the wave reached them they took off
             if (p.airborne || (when >= -0.05 && when <= WINDOW_EARLY + WINDOW_LATE)) {
               const perfect = Math.abs(when - 0.15) < 0.18;
-              ctx.report.score(p.n, perfect ? 2 : 1, p.head.x, p.head.y - p.s * 1.4, perfect ? 'TÖKÉLETES!' : 'SZÉP UGRÁS!');
+              ctx.report.score(p.n, perfect ? 2 : 1, p.head.x, p.head.y - p.s * 1.4, perfect ? tr('PERFECT!') : tr('NICE JUMP!'));
               ctx.sfx.boing();
               result.set(p.n, { text: perfect ? '⭐' : '👍', until: t + 0.8 });
             } else {
-              ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.4, 'CSOBB!');
+              ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.4, tr('SPLASH!'));
               ctx.sfx.splash();
               ctx.fx.burst(p.hip.x, floor - 40, '#bfe6ff', 20);
               result.set(p.n, { text: '💦', until: t + 0.8 });
@@ -149,7 +150,7 @@ export default {
           }
           const e = eta(p.hip.x);
           if (e > 3 || e < -0.1) continue;
-          const label = e < 0.45 ? 'UGORJ!' : String(Math.ceil(e));
+          const label = e < 0.45 ? tr('JUMP!') : String(Math.ceil(e));
           const hot = e < 0.45;
           g.save();
           g.translate(x, y);

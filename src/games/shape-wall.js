@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Shape Wall: a TV game show. A big foam wall slides out of the studio towards the players with a
 // body-shaped hole for each of them: ARMS UP, AIRPLANE or HANDS ON HEAD. The pose is shown big with a 3-2-1;
 // be in that shape when the wall arrives and it whooshes right through you (2 points), otherwise BONK! The
@@ -10,7 +11,7 @@ import { synthSkeleton } from '../vision/synth.js';
 import { LM } from '../vision/landmarks.js';
 
 const POSES = ['armsUp', 'airplane', 'handsHead'];
-const NAMES = { armsUp: 'KEZEKET FEL!', airplane: 'REPÜLŐ!', handsHead: 'KÉZ A FEJRE!', duck: 'GUGGOLJ!' };
+const NAMES = { armsUp: 'ARMS UP!', airplane: 'AIRPLANE!', handsHead: 'HANDS ON HEAD!', duck: 'DUCK DOWN!' };
 const EARLY = 0.5; // s before the wall arrives that the right shape already counts
 const LATE = 0.25; // s after it arrives (the wall is judged then)
 const GAP = 1.3; // s between one wall arriving and the next one setting off
@@ -23,11 +24,11 @@ const holdT = (pose, t) => (pose === 'duck' ? 0.6 + (t % 0.6) : t);
 
 export default {
   id: 'shape-wall',
-  title: 'Formafal',
+  title: 'Shape Wall',
   icon: '🧱',
   color: '#ff8c42',
   moves: ['armsUp', 'airplane', 'handsHead', 'duck'],
-  howto: ['Egy furcsa lyukas fal jön feléd!', 'Vedd fel a lyuk alakját,', 'és a fal átsuhan körülötted!'],
+  howto: ['A wall is coming with a funny hole in it!', 'Make the same shape as the hole...', 'and the wall whooshes right past you!'],
   layout: 'shared',
   hearts: 0,
   stars: [14, 24, 32],
@@ -57,7 +58,7 @@ export default {
         pose = 'duck';
         duckShown = true;
         ctx.sfx.whoosh();
-        ctx.fx.pop('Új falak! GUGGOLJ! 🐸', W / 2, H * 0.5, '#ffd23f');
+        ctx.fx.pop(tr('New: DUCK walls! 🐸'), W / 2, H * 0.5, '#ffd23f');
       } else pose = pick(rng, [...POSES, ...(half ? ['duck'] : [])].filter((p) => p !== lastPose));
       lastPose = pose;
       const dur = clamp(6.2 / ctx.level(), ctx.rush?.() ? 2.9 : 3.6, 6.5); // the final rush lets walls come quicker
@@ -192,11 +193,11 @@ export default {
             const x = p.head.x;
             const y = p.head.y - p.s * 1.8;
             if (wall.ok.has(p.n)) {
-              ctx.report.score(p.n, PTS, x, y, 'HUSS!');
+              ctx.report.score(p.n, PTS, x, y, tr('WHOOSH!'));
               ctx.fx.burst(p.sh.x, p.sh.y, '#fff6c4', 18);
               yay.set(p.n, t);
             } else {
-              ctx.report.miss(p.n, wall.pose, x, y, 'KOPP!');
+              ctx.report.miss(p.n, wall.pose, x, y, tr('BONK!'));
               ctx.fx.burst(p.head.x, p.head.y, '#ffd23f', 14);
               dizzy.set(p.n, t);
               bonks++;
@@ -334,14 +335,14 @@ export default {
         g.lineWidth = 12;
         g.strokeStyle = wall.pose === 'duck' ? '#7a5cff' : '#ff8c42';
         g.stroke();
-        text(g, 'Állj be így!', cx, top + 44, { size: 38, color: '#3a1c71', stroke: null });
+        text(g, tr('Make this shape!'), cx, top + 44, { size: 38, color: '#3a1c71', stroke: null });
         drawDemo(g, wall.pose, holdT(wall.pose, t), cx, top + 385, 66, 2);
-        text(g, NAMES[wall.pose], cx, top + 432, { size: 44, color: '#e8590c', stroke: null, maxW: 370 });
+        text(g, tr(NAMES[wall.pose]), cx, top + 432, { size: 44, color: '#e8590c', stroke: null, maxW: 370 });
         g.restore();
         // 3, 2, 1, NOW!
         const e = eta();
         if (e <= 3 && e > -LATE) {
-          const label = e > 0.35 ? String(Math.ceil(e)) : 'MOST!';
+          const label = e > 0.35 ? String(Math.ceil(e)) : tr('NOW!');
           const hot = e <= 0.35;
           const f = e > 0 ? 1 - (e % 1) : 1;
           g.save();

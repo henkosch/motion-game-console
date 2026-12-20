@@ -9,7 +9,7 @@ import { PLAYER, text } from './theme.js';
 const P = (px, i) => px[i];
 const GHOST = { color: '#c8cbe8', dark: '#6b6f99', light: '#eef0ff', name: '', ears: 'bear' };
 // slot 0: the teacher who shows the moves (How-to card, dancers), so they never look like one of the players
-const TEACHER = { color: '#a37bff', dark: '#5b3aa8', light: '#e8dcff', name: 'Edző', ears: 'bunny' };
+const TEACHER = { color: '#a37bff', dark: '#5b3aa8', light: '#e8dcff', name: 'Coach', ears: 'bunny' };
 const avg = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, v: Math.min(a.v, b.v) });
 
 function limb(ctx, pts, w, color, edge) {

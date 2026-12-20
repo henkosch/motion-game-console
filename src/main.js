@@ -1,3 +1,4 @@
+import { tr, setLanguage } from './i18n.js';
 // motion-console: wires the camera (or mouse), the locked roster, the screens and the game loop together.
 import { Roster } from './vision/roster.js';
 import { PoseSource } from './vision/pose.js';
@@ -8,7 +9,7 @@ import { LM } from './vision/landmarks.js';
 import { startLoop } from './engine/clock.js';
 import { loadSettings, loadBest } from './engine/settings.js';
 import { unlock, setVolumes, music } from './engine/audio.js';
-import { setVoiceEnabled, hush, speaking } from './engine/speech.js';
+import { setVoiceLanguage, setVoiceEnabled, hush, speaking } from './engine/speech.js';
 import { Menu } from './ui/menu.js';
 import { SCREENS, drawHandCursor } from './ui/screens.js';
 import { W, H, text } from './ui/theme.js';
@@ -36,7 +37,7 @@ const app = {
   stateAt: 0,
   now: 0,
   ready: false,
-  bootStatus: 'Kamera indítása…',
+  bootStatus: tr('Starting the camera...'),
   bootError: '',
   /** @type {any} */ game: null,
   /** @type {any} */ host: null,
@@ -61,6 +62,10 @@ const app = {
   },
 
   applySettings() {
+    setLanguage(this.settings.language);
+    setVoiceLanguage(this.settings.language);
+    document.documentElement.lang = this.settings.language;
+    document.title = tr('motion-console');
     setVolumes({ music: this.settings.music, sfx: this.settings.sfx });
     setVoiceEnabled(this.settings.voice);
   },
@@ -68,7 +73,7 @@ const app = {
   async startCamera() {
     this.bootError = '';
     this.ready = false;
-    this.bootStatus = 'Kamera indítása… Ha a böngésző kéri, engedélyezd a kamerát!';
+    this.bootStatus = tr('Starting the camera... (allow it when the browser asks)');
     try {
       const src = new PoseSource({
         video,
@@ -77,16 +82,16 @@ const app = {
       });
       this.source = src;
       const watch = setInterval(() => {
-        if (src.status === 'model') this.bootStatus = 'Mozgásfelismerő betöltése…';
+        if (src.status === 'model') this.bootStatus = tr('Loading the body tracker...');
       }, 200);
       await src.start(savedCamera());
       clearInterval(watch);
-      this.cameraName = (await listCameras()).find((c) => c.deviceId === src.stream?.getVideoTracks()[0]?.getSettings().deviceId)?.label ?? 'Kamera';
+      this.cameraName = (await listCameras()).find((c) => c.deviceId === src.stream?.getVideoTracks()[0]?.getSettings().deviceId)?.label ?? tr('Camera');
       this.ready = true;
     } catch (err) {
       const name = /** @type {any} */ (err)?.name;
       this.bootError =
-        name === 'NotAllowedError' ? 'A kamera le van tiltva. Engedélyezd a címsorban, vagy játssz egérrel!' : name === 'NotFoundError' ? 'Nem találok kamerát. Csatlakoztass egyet, vagy játssz egérrel!' : `Nem indult el a kamera (${/** @type {any} */ (err)?.message ?? err}).`;
+        name === 'NotAllowedError' ? tr('The camera is blocked. Allow it in the address bar, or play with the mouse.') : name === 'NotFoundError' ? tr('No camera found. Plug one in, or play with the mouse.') : tr("The camera didn't start ({0}).", /** @type {any} */ (err)?.message ?? err);
     }
   },
 
@@ -107,7 +112,7 @@ const app = {
     const i = cams.findIndex((c) => c.deviceId === cur);
     const next = cams[(i + 1) % cams.length];
     saveCamera(next.deviceId);
-    this.cameraName = next.label || 'Kamera';
+    this.cameraName = next.label || tr('Camera');
     await this.source.reopen(next.deviceId);
   },
 
@@ -216,8 +221,8 @@ function draw() {
   if (app.debug) {
     const s = app.source;
     const lines = [
-      `${app.state}  követés: ${s?.engine ?? '-'} ${s?.model ?? ''}  ${s?.fps ?? 0} fps  ${Math.round(s?.roundTrip ?? 0)} ms`,
-      `helyek: ${app.roster.slots.map((sl) => `${sl.n}:${sl.state}`).join(' ')}  egyéb: ${app.roster.others.length}  nézők: ${app.roster.tracks.length}  emoji: ${app.emojiPictures ? 'kép' : 'betűtípus'}`,
+      `${app.state}  tracker: ${s?.engine ?? '-'} ${s?.model ?? ''}  ${s?.fps ?? 0} fps  ${Math.round(s?.roundTrip ?? 0)} ms`,
+      `slots: ${app.roster.slots.map((sl) => `${sl.n}:${sl.state}`).join(' ')}  others: ${app.roster.others.length}  bystanders: ${app.roster.tracks.length}  emoji: ${app.emojiPictures ? 'pictures' : 'font'}`,
     ];
     lines.forEach((l, i) => text(g, l, 20, H - 60 + i * 30, { size: 22, align: 'left', weight: 600 }));
   }
