@@ -7,22 +7,22 @@ import { text, emoji, rr } from '../ui/theme.js';
 import { drawDemo } from '../ui/coach.js';
 
 const POSES = ['armsUp', 'airplane', 'handsHead'];
-const NAMES = { armsUp: 'ARMS UP!', airplane: 'AIRPLANE!', handsHead: 'HANDS ON HEAD!', duck: 'DUCK DOWN!' };
+const NAMES = { armsUp: 'KEZEKET FEL!', airplane: 'REPÜLŐ!', handsHead: 'KÉZ A FEJRE!', duck: 'GUGGOLJ!' };
 const HOLD = 1; // s to hold the pose
-const BETWEEN = 0.9; // s the dancer grooves before the next pose ("Ready?")
+const BETWEEN = 0.9; // s the dancer grooves before the next pose ("Mehet?")
 const SPOT = ['#ff5d73', '#ffc93c', '#5ee08a', '#3fb6ff', '#b37bff'];
-const OOPS = ['Oopsie!', 'Wiggly!', 'Almost!', 'Whoops!'];
+const OOPS = ['Hoppá!', 'Billegsz!', 'Majdnem!', 'Hűha!'];
 
 /** The time of a move's animation where it shows the pose best (the duck demo squats, then stands up). */
 const holdT = (pose, t) => (pose === 'duck' ? 0.6 + (t % 0.6) : t);
 
 export default {
   id: 'copycat-dance',
-  title: 'Copycat Dance',
+  title: 'Utánzós',
   icon: '🕺',
   color: '#ff5da2',
   moves: ['armsUp', 'airplane', 'handsHead'],
-  howto: ['Watch the star dancer on the big screen.', 'Copy the pose and hold it still...', 'until your ring fills up!'],
+  howto: ['Figyeld a táncost a nagy képernyőn!', 'Utánozd a mozdulatát, és maradj így,', 'amíg meg nem telik a köröd!'],
   layout: 'shared',
   hearts: 0,
   stars: [20, 38, 58],
@@ -55,7 +55,7 @@ export default {
       if (half && !twistShown) {
         twistShown = true;
         ctx.sfx.whoosh();
-        ctx.fx.pop('Golden moves! ⭐', W / 2, H * 0.45, '#ffd23f');
+        ctx.fx.pop('Aranymozdulatok! ⭐', W / 2, H * 0.45, '#ffd23f');
       }
       const pool = [...POSES, ...(half ? ['duck'] : [])].filter((p) => p !== lastPose);
       pose = pick(rng, pool);
@@ -115,7 +115,7 @@ export default {
           const k = (streak.get(p.n) ?? 0) + 1;
           streak.set(p.n, k);
           const pts = (1 + (k >= 3 ? 1 : 0) + (k >= 6 ? 1 : 0)) * (gold ? 2 : 1);
-          const label = gold ? `GOLDEN! +${pts}` : k >= 3 ? `COMBO x${k}!` : 'COPIED!';
+          const label = gold ? `ARANY! +${pts}` : k >= 3 ? `SOROZAT ×${k}!` : 'SIKERÜLT!';
           ctx.report.score(p.n, pts, p.head.x, p.head.y - p.s * 1.8, label);
           ctx.fx.burst(p.head.x, p.head.y - p.s, gold ? '#ffd23f' : p.color, 22);
           if (gold) ctx.sfx.gold();
@@ -301,7 +301,7 @@ export default {
         if (phase === 'pose') drawDemo(g, pose, holdT(pose, t), cx, top + h - 70, 62, slot);
         else drawDemo(g, 'dance', t, cx, top + h - 70, 62, slot);
         if (gold && phase === 'pose') emoji(g, '👑', cx, top + 80 + Math.sin(t * 6) * 6, 70);
-        text(g, phase === 'pose' ? 'COPY ME!' : 'Ready?', cx, top + 44, { size: 46, color: '#ffd23f' });
+        text(g, phase === 'pose' ? 'UTÁNOZZ!' : 'Mehet?', cx, top + 44, { size: 46, color: '#ffd23f' });
         if (phase === 'pose') {
           text(g, NAMES[pose], cx, top + h + 52, { size: 54, color: gold ? '#ffd23f' : '#ffffff', maxW: 520 });
           // time left for this pose

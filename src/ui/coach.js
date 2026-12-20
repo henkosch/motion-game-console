@@ -51,10 +51,10 @@ export function drawTip(ctx, tip, t) {
   const m = MOVES[tip.move];
   if (tip.praised) {
     emoji(ctx, '🌟', x + 340, y + 96 + h / 2, 90);
-    text(ctx, `Great, ${look.name}!`, x + 400, y + 96 + h / 2, { size: 72, align: 'left', color: '#1f8a4c', stroke: null });
+    text(ctx, `Ügyes vagy, ${look.name}!`, x + 400, y + 96 + h / 2, { size: 72, align: 'left', color: '#1f8a4c', stroke: null });
   } else {
-    text(ctx, `${look.name} player:`, x + 300, y + 96 + 62, { size: 46, align: 'left', color: look.dark, stroke: null });
-    wrap(ctx, m?.tell ?? 'Try this!', x + 300, y + 96 + 130, w - 330, 52, '#1b1b3a');
+    text(ctx, `${look.name} játékos`, x + 300, y + 96 + 62, { size: 46, align: 'left', color: look.dark, stroke: null });
+    wrap(ctx, m?.tell ?? 'Próbáld így!', x + 300, y + 96 + 130, w - 330, 52, '#1b1b3a');
   }
   ctx.restore();
 }

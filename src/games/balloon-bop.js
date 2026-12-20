@@ -19,11 +19,11 @@ const ema = (prev, v, dt, tau) => prev + (v - prev) * (1 - Math.exp(-dt / tau));
 
 export default {
   id: 'balloon-bop',
-  title: 'Balloon Bop',
+  title: 'Lufipattogtató',
   icon: '🎈',
   color: '#ff5d73',
   moves: ['hitUp', 'reach'],
-  howto: ['Balloons float down at the party.', 'Bop them back up with your hands!', "Don't let them touch the grass!"],
+  howto: ['Lufik szállnak le a buliban.', 'Üsd fel őket a kezeddel!', "Ne hagyd, hogy a fűre essenek!"],
   layout: 'shared',
   hearts: 0,
   stars: [20, 45, 80],
@@ -83,7 +83,7 @@ export default {
       b.vy = -Math.sqrt(2 * look.grav * Math.max(60, b.y - apex));
       b.vx = clamp(((b.x - from.x) / p.s) * 160, -260, 260) + rand(rng, -40, 40);
       b.cool = COOL;
-      const label = b.kind === 'gold' ? 'GOLD! +3' : b.kind === 'ball' ? 'Boing! +2' : pick(rng, ['Bop! +1', 'Boop! +1', 'Up! +1']);
+      const label = b.kind === 'gold' ? 'ARANY! +3' : b.kind === 'ball' ? 'Patt! +2' : pick(rng, ['Hopp! +1', 'Puff! +1', 'Fel! +1']);
       ctx.report.score(p.n, look.pts, b.x, b.y - b.r - 30, label);
       ctx.fx.burst(b.x, b.y + b.r * 0.6, b.kind === 'gold' ? '#ffd23f' : b.color, b.kind === 'plain' ? 8 : 16);
       if (b.kind === 'gold') ctx.sfx.gold();
@@ -100,7 +100,7 @@ export default {
         if (!beach && ctx.progress() >= 0.5) {
           beach = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Beach balls! They fall faster!', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop('Strandlabdák! Gyorsabban esnek!', W / 2, H * 0.3, '#ffd23f');
         }
         // how fast each hand and head is moving
         for (const p of players) {
@@ -176,7 +176,7 @@ export default {
           if (b.popped || b.y + b.r * 1.15 < floor + 20) continue;
           b.popped = true;
           const p = nearest(players, b.x);
-          const label = b.kind === 'ball' ? pick(rng, ['Bouncy-bounce!', 'Rolling away!']) : pick(rng, ['POP!', 'Pop! Oopsie!', 'BANG! Hee hee!']);
+          const label = b.kind === 'ball' ? pick(rng, ['Pattogj csak!', 'Elgurult!']) : pick(rng, ['PUKK!', 'Pukk! Hoppá!', 'BUMM! Hihi!']);
           if (p && p.state === 'active') ctx.report.miss(p.n, 'hitUp', b.x, floor - 140, label);
           if (b.kind === 'ball') {
             b.vx = (b.x < W / 2 ? -1 : 1) * 700;

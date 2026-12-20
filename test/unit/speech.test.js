@@ -1,27 +1,19 @@
-// The coach's voice: a soft female Indian English voice when the computer has one, and never an online voice.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chooseVoice } from '../../src/engine/speech.js';
 
 const v = (name, lang, localService = true) => ({ name, lang, localService });
 
-test('a female Indian English voice is chosen first (this Mac: Tara over Rishi and Aman)', () => {
-  const mac = [v('Samantha', 'en-US'), v('Rishi', 'en-IN'), v('Aman', 'en-IN'), v('Tara', 'en-IN'), v('Lekha', 'hi-IN'), v('Google हिन्दी', 'hi-IN', false)];
-  assert.equal(chooseVoice(mac).name, 'Tara');
-  assert.equal(chooseVoice([v('Microsoft Ravi - English (India)', 'en-IN'), v('Microsoft Heera - English (India)', 'en-IN')]).name, 'Microsoft Heera - English (India)');
+test('choose a local Hungarian voice, including regional and bare language tags', () => {
+  for (const tag of ['hu-HU', 'hu_HU', 'HU', 'hu']) {
+    const local = v('Magyar', tag);
+    assert.equal(chooseVoice([v('English', 'en-US'), v('Online', 'hu-HU', false), local]), local);
+  }
 });
 
-test('without one: a gentle female voice, then a male Indian one, then any English; never Hindi or joke voices', () => {
-  // Chrome on a Mac: no Tara, but Rishi, Lekha (Hindi, reads numbers in Hindi) and Samantha
-  assert.equal(chooseVoice([v('Rishi', 'en-IN'), v('Lekha', 'hi-IN'), v('Samantha', 'en-US')]).name, 'Samantha');
-  assert.equal(chooseVoice([v('Lekha', 'hi-IN'), v('Albert', 'en-US'), v('Bad News', 'en-US'), v('Daniel', 'en-GB')]).name, 'Daniel');
-  assert.equal(chooseVoice([v('Lekha', 'hi-IN')]), null);
-  assert.equal(chooseVoice([v('Rishi', 'en-IN'), v('Samantha', 'en-US')]).name, 'Samantha');
-  assert.equal(chooseVoice([v('Rishi', 'en-IN'), v('Daniel', 'en-GB')]).name, 'Rishi');
-});
-
-test('online voices are never used, even Indian English ones', () => {
-  assert.equal(chooseVoice([v('Google English (India)', 'en-IN', false), v('Microsoft Neerja Online (Natural) - English (India)', 'en-IN', false)]), null);
+test('stay silent without a local Hungarian voice', () => {
+  assert.equal(chooseVoice([v('Online', 'hu-HU', false), v('English', 'en-GB')]), null);
+  assert.equal(chooseVoice([]), null);
 });
 
 // A pretend speech engine that behaves like Safari's: speaking right after cancel() is the bug we avoid, and
@@ -31,7 +23,7 @@ function fakeSynth() {
   const synth = {
     lastCancel: -1,
     speaking: false,
-    getVoices: () => [{ name: 'Tara', lang: 'en-IN', localService: true }],
+    getVoices: () => [{ name: 'Magyar', lang: 'hu-HU', localService: true }],
     addEventListener() {},
     resume() {},
     cancel() {

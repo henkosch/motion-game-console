@@ -31,11 +31,11 @@ const LINE = { plain: '#3d2210', gold: '#7a4a00', hat: '#3d2210' };
 
 export default {
   id: 'whack-a-mole',
-  title: 'Whack-a-Mole',
+  title: 'Vakondles',
   icon: '🐹',
   color: '#d9822b',
   moves: ['reach', 'squat'],
-  howto: ['Moles pop up all around you!', 'Bop them with your hands: reach up high and out wide...', 'and squat down low for the ones by your knees!'],
+  howto: ['Vakondok bukkannak elő körülötted!', 'Koppints rájuk! Nyújtózz felfelé és oldalra!', 'A térdednél lévőkhöz guggolj le!'],
   layout: 'columns',
   hearts: 0,
   stars: [60, 130, 200],
@@ -119,14 +119,14 @@ export default {
         m.stay += 0.5;
         hats.push({ x: hole.x, y: hole.y - 0.45 * s, vx: (hole.x < st.geo.L.cx ? -1 : 1) * rand(rng, 250, 380), vy: -620, rot: 0, vr: rand(rng, -9, 9), s, life: 1.4 });
         ctx.sfx.boing();
-        ctx.fx.pop('CLANK! Again!', hole.x, hole.y - 1.1 * s, '#ffd23f');
+        ctx.fx.pop('KOPP! Újra!', hole.x, hole.y - 1.1 * s, '#ffd23f');
         ctx.report.good(p.n);
         return;
       }
       const pts = m.kind === 'gold' ? 3 : m.kind === 'hat' ? 2 : 1;
       m.phase = 'bonk';
       m.t = 0;
-      ctx.report.score(p.n, pts, hole.x, hole.y - 1.1 * s, m.kind === 'gold' ? `GOLD BONK! +${pts}` : `BONK! +${pts}`);
+      ctx.report.score(p.n, pts, hole.x, hole.y - 1.1 * s, m.kind === 'gold' ? `ARANY! +${pts}` : `KOPP! +${pts}`);
       ctx.fx.burst(hole.x, hole.y, m.kind === 'gold' ? '#ffd23f' : '#fff3b0', m.kind === 'gold' ? 26 : 14);
       if (m.kind === 'gold') ctx.sfx.gold();
       else ctx.sfx.bonk();
@@ -801,7 +801,7 @@ export default {
               m.phase = 'laugh';
               m.t = 0;
               if (p && p.state === 'active') {
-                ctx.report.miss(n, hole.kind === 'low' ? 'squat' : 'reach', hole.x, hole.y - 1.1 * s, 'Hee hee!');
+                ctx.report.miss(n, hole.kind === 'low' ? 'squat' : 'reach', hole.x, hole.y - 1.1 * s, 'Hihi!');
                 ctx.sfx.wobble();
               }
             } else if ((m.phase === 'laugh' && m.t >= LAUGH) || (m.phase === 'bonk' && m.t >= DIZZY)) {
@@ -994,9 +994,9 @@ export default {
           g.textBaseline = 'middle';
           g.lineWidth = 14;
           g.strokeStyle = '#7a1f4b';
-          g.strokeText('MOLE PARTY!', 0, 0);
+          g.strokeText('VAKONDBULI!', 0, 0);
           g.fillStyle = '#ffe066';
-          g.fillText('MOLE PARTY!', 0, 0);
+          g.fillText('VAKONDBULI!', 0, 0);
           g.restore();
         }
       },

@@ -1,3 +1,16 @@
+# Mozgásra fel! – magyar változat
+
+Indítás a kicsomagolt mappában a `node server.mjs` paranccsal (Node.js 18 vagy újabb).
+Nyisd meg a [játékot](http://localhost:8140/), engedélyezd a kamerát, majd válaszd ki a játékosok számát.
+Állj a színedre, és tárd szét a karod másfél másodpercre. A menüben tartsd a kezed a gomb fölött.
+A **Beállítások → Kameraváltás** gombbal választhatsz másik kamerát.
+A játék és a magyar felolvasás internet nélkül működik, ha a böngésző elér helyi magyar hangot.
+
+**F** – teljes képernyő · **P** – szünet · **Esc** – vissza · **nyilak és Enter** – menü.
+[Kamera nélküli próba](http://localhost:8140/?mouse) esetén vidd az egeret a helyedre, és tartsd lenyomva az **A** billentyűt.
+
+## Original English guide
+
 # motion-console
 
 An exercise game console for kids (about 4 to 9). Put a webcam on the TV, and up to four kids jump, squat,
@@ -109,10 +122,7 @@ in this browser only.
   out to the sides. A grown-up can press "Play with N" to start with the players already locked in.
 - **Slow:** close other tabs and apps. The console switches to a lighter body tracker by itself when the
   computer is slow.
-- **The voice:** a soft female Indian English voice is used when the computer has one (on a Mac: Tara,
-  Isha or Veena; on Windows: Heera), and only voices installed on this computer, never online ones. Chrome on a
-  Mac doesn't offer Tara, so there it uses Samantha; for the Indian voice, play in Safari. To add more, on a Mac: System Settings,
-  Accessibility, Spoken Content, System voice, Manage Voices, English (India).
+- **Felolvasás** – A játék csak a böngészőben elérhető, helyi magyar hangot használja. Ha nincs ilyen hang, a feliratok és a bemutatók továbbra is működnek.
 
 ## For developers
 

@@ -20,15 +20,15 @@ const MONKEY_V = 2.6; // m/s the monkey jogs at level 1
 const EMOJI = '"Apple Color Emoji","Segoe UI Emoji",sans-serif';
 const FONT = '"Arial Rounded MT Bold","Trebuchet MS",sans-serif';
 const CONFETTI = ['#ff5d73', '#ffc93c', '#5ee08a', '#3fb6ff', '#b37bff', '#ff9f43'];
-const OOPS = ['OOPS! Wobble!', 'BONK! Whoopsie!', 'Wibble wobble!', 'Hop next time!'];
+const OOPS = ['HOPPÁ! Megbillentél!', 'KOPP! Hoppá!', 'Billegsz!', 'Legközelebb ugorj!'];
 
 export default {
   id: 'running-race',
-  title: 'Running Race',
+  title: 'Futóverseny',
   icon: '🏃',
   color: '#ff8c42',
   moves: ['run', 'jump'],
-  howto: ['Run on the spot and lift your knees up high!', 'Watch the 3, 2, 1 for a hurdle...', 'then JUMP over it!'],
+  howto: ['Fuss helyben, emeld magasra a térded!', 'Ha gát közeledik, figyeld a számokat!', 'Aztán ugord át!'],
   layout: 'columns',
   hearts: 0,
   stars: [50, 100, 160],
@@ -87,7 +87,7 @@ export default {
         if (!twist && ctx.progress() >= 0.5) {
           twist = true;
           ctx.sfx.cheer();
-          ctx.fx.pop('SPRINT! Run fast for double points! ⚡', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop('HAJRÁ! Fuss gyorsan a dupla pontért! ⚡', W / 2, H * 0.3, '#ffd23f');
         }
         for (const p of players) {
           const r = state(p.n);
@@ -115,7 +115,7 @@ export default {
           if (Math.floor(r.d / LAP_M) > Math.floor(before / LAP_M)) {
             r.laps = Math.floor(r.d / LAP_M);
             r.lapAt = t;
-            ctx.report.score(p.n, LAP_BONUS, p.head.x, p.head.y - p.s * 2.2, `LAP ${r.laps}! +${LAP_BONUS}`);
+            ctx.report.score(p.n, LAP_BONUS, p.head.x, p.head.y - p.s * 2.2, `${r.laps}. KÖR! +${LAP_BONUS}`);
             ctx.sfx.cheer();
             for (let i = 0; i < 4; i++) ctx.fx.burst(p.lane.x0 + p.lane.w * (0.2 + i * 0.2), H * 0.25, CONFETTI[i], 16);
             if (players.length === 1) {
@@ -127,7 +127,7 @@ export default {
           const nh = nextHurdle(r);
           if (p.jumped && nh && !nh.h.cleared && nh.gap > -0.6 && nh.gap < zone(r)) {
             const perfect = eta(r, nh.gap) < 0.6;
-            clear(p, r, nh.h, perfect ? 'PERFECT HOP! +2' : 'HOP! +2');
+            clear(p, r, nh.h, perfect ? 'TÖKÉLETES UGRÁS! +2' : 'HOPP! +2');
           }
           // passing a hurdle: cleared (or still in the air) is great, otherwise a funny wobble
           for (const h of r.hurdles) {
@@ -135,7 +135,7 @@ export default {
             h.judged = true;
             if (h.cleared) continue;
             if (p.airborne) {
-              clear(p, r, h, 'HIGH JUMP! +2');
+              clear(p, r, h, 'NAGY UGRÁS! +2');
               continue;
             }
             h.fallen = true;
@@ -348,7 +348,7 @@ export default {
             const e = eta(r, nh.gap);
             const hot = nh.gap < zone(r) * 0.75 && (e < 0.7 || nh.gap < 1.6);
             if (hot || e < 3.2) {
-              countdown(g, x, y, k, p.color, hot ? 'JUMP!' : String(Math.ceil(e)), hot, t);
+              countdown(g, x, y, k, p.color, hot ? 'UGORJ!' : String(Math.ceil(e)), hot, t);
               continue;
             }
           }
@@ -462,7 +462,7 @@ function finish(g, x, top, floor, k, t) {
   g.font = `900 ${Math.round(54 * k)}px ${FONT}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText('FINISH', x, by + bh / 2 + 2);
+  g.fillText('CÉL', x, by + bh / 2 + 2);
   // balloons on the posts
   g.font = `${Math.round(60 * k)}px ${EMOJI}`;
   g.fillText('🎈', x - half, top - archH - 30 * k + 8 * Math.sin(t * 2));
@@ -489,7 +489,7 @@ function board(g, lane, r, pal, place, twist, t) {
   g.textBaseline = 'middle';
   g.textAlign = 'left';
   const medal = place === 1 ? '🥇' : place === 2 ? '🥈' : place === 3 ? '🥉' : '';
-  g.fillText(`🏁 Lap ${r.laps + 1}`, x + 18 * k, y + h * 0.32);
+  g.fillText(`🏁 ${r.laps + 1}. kör`, x + 18 * k, y + h * 0.32);
   g.textAlign = 'right';
   g.fillText(`${Math.floor(r.d)} m ${medal}`, x + w - 18 * k, y + h * 0.32);
   // the lap bar: you (a dot in your colour) and the monkey
@@ -602,7 +602,7 @@ function countdown(g, x, y, k, color, label, hot, t) {
   g.restore();
 }
 
-/** "RUN!" with a little runner when you've slowed down. */
+/** "FUSS!" with a little runner when you've slowed down. */
 function runCue(g, x, y, k, color, t) {
   const pulse = 1.05 + 0.07 * Math.sin(t * 10);
   g.save();
@@ -621,6 +621,6 @@ function runCue(g, x, y, k, color, t) {
   g.fillText('🏃', 0, -22 - Math.abs(Math.sin(t * 9)) * 6);
   g.font = `900 34px ${FONT}`;
   g.fillStyle = '#1b1b3a';
-  g.fillText('RUN!', 0, 32);
+  g.fillText('FUSS!', 0, 32);
   g.restore();
 }

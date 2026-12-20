@@ -20,11 +20,11 @@ const hitHalf = (s) => 60 + 0.45 * s;
 
 export default {
   id: 'snowy-peaks',
-  title: 'Snowy Peaks',
+  title: 'Havas csúcsok',
   icon: '🏔️',
   color: '#4dabf7',
   moves: ['sidestep', 'jump'],
-  howto: ['Jump over the rolling snowballs!', 'Step away when you see a ! sign.', 'When the giant snowball comes, run to the green spot!'],
+  howto: ['Ugord át a guruló hógolyókat!', 'Ha felkiáltójelet látsz, lépj félre!', 'Óriás hógolyó jön? Fuss a zöld foltra!'],
   layout: 'shared',
   hearts: 5,
   stars: [20, 42, 66],
@@ -107,7 +107,7 @@ export default {
       for (const p of live) if (Math.abs(p.hip.x - x) < half) giant.inside.add(p.n);
       ctx.sfx.boom();
       ctx.fx.shake(10);
-      ctx.fx.pop('GIANT SNOWBALL!', W / 2, H * 0.3, '#ffffff');
+      ctx.fx.pop('ÓRIÁS HÓGOLYÓ!', W / 2, H * 0.3, '#ffffff');
     }
 
     const inGap = (p) => giant && Math.abs(p.hip.x - giant.x) < giant.half + 0.2 * p.s;
@@ -123,7 +123,7 @@ export default {
         if (blizzard() && !blizzardSaid) {
           blizzardSaid = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Blizzard!', W / 2, H * 0.35, '#e3f4ff');
+          ctx.fx.pop('Hóvihar!', W / 2, H * 0.35, '#e3f4ff');
         }
 
         // the giant snowball, every 25 s: everything else waits while it comes
@@ -140,14 +140,14 @@ export default {
           let hit = false;
           for (const p of live) {
             if (inGap(p)) {
-              if (giant.inside.has(p.n)) ctx.report.good(p.n, p.head.x, p.head.y - p.s * 1.3, 'SAFE!');
-              else ctx.report.score(p.n, 3, p.head.x, p.head.y - p.s * 1.3, 'SAFE! +3');
+              if (giant.inside.has(p.n)) ctx.report.good(p.n, p.head.x, p.head.y - p.s * 1.3, 'MEGÚSZTAD!');
+              else ctx.report.score(p.n, 3, p.head.x, p.head.y - p.s * 1.3, 'MEGÚSZTAD! +3');
               ctx.sfx.cheer();
             } else {
               // one heart for the whole team, however many got snowed on
               if (!hit) ctx.report.hit(p.n, p.head.x, p.head.y);
               hit = true;
-              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, 'SPLAT!');
+              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, 'PLACC!');
               ctx.sfx.splat();
               ctx.fx.burst(p.head.x, p.head.y, '#ffffff', 26);
               dizzy.set(p.n, t + 1.2);
@@ -187,12 +187,12 @@ export default {
             const when = t - WINDOW_LATE - (lastJump.get(p.n) ?? -9);
             if (p.airborne || (when >= -0.05 && when <= WINDOW_EARLY + WINDOW_LATE)) {
               const perfect = Math.abs(when - 0.15) < 0.18;
-              ctx.report.score(p.n, perfect ? 2 : 1, p.head.x, p.head.y - p.s * 1.4, perfect ? 'PERFECT!' : 'NICE JUMP!');
+              ctx.report.score(p.n, perfect ? 2 : 1, p.head.x, p.head.y - p.s * 1.4, perfect ? 'TÖKÉLETES!' : 'SZÉP UGRÁS!');
               ctx.sfx.boing();
               result.set(p.n, { text: perfect ? '⭐' : '👍', until: t + 0.8 });
             } else {
               ctx.report.hit(p.n, p.hip.x, floor - 60);
-              ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.4, 'SPLAT!');
+              ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.4, 'PLACC!');
               ctx.sfx.splat();
               ctx.fx.burst(p.hip.x, floor - 60, '#ffffff', 22);
               result.set(p.n, { text: '☃️', until: t + 0.9 });
@@ -213,11 +213,11 @@ export default {
           for (const p of live) {
             if (Math.abs(p.hip.x - c.x) < hitHalf(p.s)) {
               ctx.report.hit(p.n, p.head.x, p.head.y);
-              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, 'BONK!');
+              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, 'KOPP!');
               ctx.sfx.bonk();
               dizzy.set(p.n, t + 1.2);
             } else if (c.threat.has(p.n)) {
-              ctx.report.score(p.n, 1, p.head.x, p.head.y - p.s * 1.3, 'DODGED!');
+              ctx.report.score(p.n, 1, p.head.x, p.head.y - p.s * 1.3, 'KITÉRTÉL!');
               ctx.sfx.score();
             }
           }
@@ -320,7 +320,7 @@ export default {
           g.font = '900 64px "Arial Rounded MT Bold","Trebuchet MS",sans-serif';
           g.textAlign = 'center';
           g.textBaseline = 'middle';
-          g.fillText('SAFE', giant.x, floor + 4);
+          g.fillText('IDE!', giant.x, floor + 4);
           g.font = `80px ${EMOJI}`;
           g.fillText('⬇️', giant.x, H * 0.2 + Math.sin(t * 6) * 18);
           g.restore();
@@ -420,7 +420,7 @@ export default {
               g.font = `900 ${hot ? 54 : 70}px "Arial Rounded MT Bold","Trebuchet MS",sans-serif`;
               g.textAlign = 'center';
               g.textBaseline = 'middle';
-              g.fillText(hot ? 'JUMP!' : String(Math.ceil(e)), 0, 4);
+              g.fillText(hot ? 'UGORJ!' : String(Math.ceil(e)), 0, 4);
               g.restore();
             }
           }

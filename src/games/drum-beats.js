@@ -71,11 +71,11 @@ const POOLS = {
 
 export default {
   id: 'drum-beats',
-  title: 'Drum Beats',
+  title: 'Dobpergés',
   icon: '🥁',
   color: '#d63fd6',
   moves: ['reach', 'armsUp'],
-  howto: ['You have your very own drums!', 'Watch the glowing balls slide down...', 'and hit the drum when they land!'],
+  howto: ['Ezek a te dobjaid!', 'Figyeld a fényes golyókat!', 'Üss a dobra, amikor odaérnek!'],
   layout: 'columns',
   hearts: 0,
   stars: [90, 210, 340],
@@ -148,18 +148,18 @@ export default {
       s.combo++;
       s.comboAt = t;
       const dr = k.drums[note.d];
-      ctx.report.score(p.n, perfect ? 2 : 1, dr.x, dr.y - 1.1 * k.s, perfect ? 'Perfect!' : 'Good');
+      ctx.report.score(p.n, perfect ? 2 : 1, dr.x, dr.y - 1.1 * k.s, perfect ? 'Tökéletes!' : 'Ügyes!');
       ctx.fx.burst(dr.x, dr.y, dr.color, perfect ? 18 : 10);
       if (note.pair) {
         const mate = notes.find((o) => o !== note && o.pair === note.pair);
         if (mate && mate.done.get(p.n)?.how === 'hit') {
-          ctx.report.score(p.n, 1, k.lane.cx, k.shY - 1.9 * k.s, note.d >= 2 ? 'CRASH! 💥' : 'DOUBLE! 🥁🥁');
+          ctx.report.score(p.n, 1, k.lane.cx, k.shY - 1.9 * k.s, note.d >= 2 ? 'CSATT! 💥' : 'DUPLA! 🥁🥁');
           ctx.sfx.kick();
           ctx.fx.burst(k.lane.cx, k.shY - 1.2 * k.s, '#ffffff', 16);
         }
       }
       if (s.combo % 10 === 0) {
-        ctx.fx.pop(`${s.combo} in a row! 🔥`, k.lane.cx, k.shY - 2.6 * k.s, '#ffd23f');
+        ctx.fx.pop(`Zsinórban ${s.combo}! 🔥`, k.lane.cx, k.shY - 2.6 * k.s, '#ffd23f');
         ctx.sfx.star();
       }
     }
@@ -175,12 +175,12 @@ export default {
         if (!twist && ctx.progress() >= 0.5) {
           twist = true;
           ctx.sfx.cheer();
-          ctx.fx.pop('Double hits! Both hands! 🥁🥁', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop('Dupla ütés! Két kézzel! 🥁🥁', W / 2, H * 0.3, '#ffd23f');
         }
         if (!solo && ctx.rush()) {
           solo = true;
           ctx.sfx.whistle();
-          ctx.fx.pop('DRUM SOLO! 🔥', W / 2, H * 0.3, '#ff9a3c');
+          ctx.fx.pop('DOBSZÓLÓ! 🔥', W / 2, H * 0.3, '#ff9a3c');
         }
 
         for (const s of me.values()) for (let d = 0; d < 4; d++) s.wob[d] = Math.max(0, s.wob[d] - dt * 2.5);
@@ -475,9 +475,9 @@ export default {
             g.textBaseline = 'middle';
             g.lineWidth = 8;
             g.strokeStyle = '#3a0a4a';
-            g.strokeText('BOTH!', 0, 0);
+            g.strokeText('KETTŐ!', 0, 0);
             g.fillStyle = '#ffd23f';
-            g.fillText('BOTH!', 0, 0);
+            g.fillText('KETTŐ!', 0, 0);
             g.restore();
           }
           // the combo streak, on the stage in front of the kit

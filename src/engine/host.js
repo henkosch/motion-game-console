@@ -15,7 +15,7 @@ export const RUSH = { secs: 15, boost: 0.4, rampIn: 1.5 };
  * @typedef {object} PlayerView  what a game sees of a player (positions in game space)
  * @property {number} n  player number 1..4
  * @property {string} color
- * @property {string} name   'Red', 'Blue'...
+ * @property {string} name   'Piros', 'Kék'...
  * @property {'active'|'held'} state  held: the camera lost them for a moment (shown frozen, no new moves)
  * @property {{x:number,y:number,v:number}[]} px
  * @property {number} s  body size unit (about a shoulder width) in px
@@ -177,7 +177,7 @@ export class GameHost {
         this.fx.shake = Math.max(this.fx.shake, 14);
         if (this.hearts > 0) {
           this.hearts--;
-          if (this.hearts === 0) this.ended = { reason: 'hearts', message: 'Out of hearts!' };
+          if (this.hearts === 0) this.ended = { reason: 'hearts', message: 'Elfogytak a szívek!' };
         }
         if (x !== undefined) this.burst(x, y, '#ff5d73', 18);
       },
@@ -295,7 +295,7 @@ export class GameHost {
     }
     this.autoEase();
     this.stepFx(dt);
-    if (!this.ended && this.clock.t >= this.roundSec) this.ended = { reason: 'time', message: "Time's up!" };
+    if (!this.ended && this.clock.t >= this.roundSec) this.ended = { reason: 'time', message: "Lejárt az idő!" };
   }
 
   autoEase() {

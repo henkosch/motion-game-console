@@ -34,11 +34,11 @@ function segDist(px, py, a, b) {
 
 export default {
   id: 'fruit-slice',
-  title: 'Fruit Slice',
+  title: 'Gyümölcsvágó',
   icon: '🍉',
   color: '#ff4d6d',
   moves: ['swipe', 'reach'],
-  howto: ['Fruit jumps up in front of you.', 'Swipe your hands fast to slice it!', "Don't slice the bombs!"],
+  howto: ['Gyümölcsök repülnek eléd.', 'Gyors kézmozdulattal vágd el őket!', "Vigyázz, a bombákhoz ne érj!"],
   layout: 'shared',
   hearts: 0,
   stars: [50, 140, 210],
@@ -96,7 +96,7 @@ export default {
         soot.set(p.n, ctx.t() + SOOT_SECS);
         ctx.sfx.boom();
         ctx.fx.shake(10);
-        ctx.fx.pop('POOF!', t.x, t.y - 60, '#cfd3da');
+        ctx.fx.pop('PUFF!', t.x, t.y - 60, '#cfd3da');
         for (let i = 0; i < 9; i++) puffs.push({ x: t.x + rand(rng, -40, 40), y: t.y + rand(rng, -40, 40), r: rand(rng, 30, 60), vx: rand(rng, -90, 90), vy: rand(rng, -120, -20), life: 1 });
         blade.trail.length = 0;
         return;
@@ -122,7 +122,7 @@ export default {
       let label = `+${pts}`;
       if (c.count === 3) {
         pts += 3;
-        label = `Combo! +${pts}`;
+        label = `Sorozat! +${pts}`;
         ctx.sfx.gold();
       } else if (t.kind === 'gold') ctx.sfx.gold();
       ctx.report.score(p.n, pts, t.x, t.y - t.r, label);
@@ -136,7 +136,7 @@ export default {
         if (frenzy() && now - lastFrenzy > FRENZY_EVERY - 1) {
           lastFrenzy = now;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Fruit frenzy!', W / 2, H * 0.3, '#ffe14d');
+          ctx.fx.pop('Gyümölcsözön!', W / 2, H * 0.3, '#ffe14d');
         }
         // tossing
         spawnIn -= dt;

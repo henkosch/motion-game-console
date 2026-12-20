@@ -19,11 +19,11 @@ const BULBS = ['#ff5d73', '#ffc93c', '#5ee08a', '#3fb6ff', '#b37bff', '#ff9f43',
 
 export default {
   id: 'windmill',
-  title: 'Windmill Power',
+  title: 'Szélmalom',
   icon: '🌬️',
   color: '#7ad7c4',
   moves: ['circle'],
-  howto: ['Swing your arms round and round in big circles!', 'Your windmill spins and lights up the house.', 'Fill the battery for fireworks!'],
+  howto: ['Rajzolj nagy köröket a karoddal!', 'A malom forog, a házban kigyúl a fény.', 'Töltsd fel az akkut a tűzijátékhoz!'],
   layout: 'columns',
   hearts: 0,
   stars: [100, 220, 330],
@@ -81,7 +81,7 @@ export default {
         if (!twist && ctx.progress() >= 0.5) {
           twist = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('BIG WIND! Circles count double! 🌬️', W / 2, H * 0.32, '#ffffff');
+          ctx.fx.pop('NAGY SZÉL! Minden kör duplán ér! 🌬️', W / 2, H * 0.32, '#ffffff');
         }
         const cap = Math.round(PER_CHARGE * Math.min(1.6, level));
         for (const p of players) {
@@ -93,14 +93,14 @@ export default {
             st.w = Math.min(WMAX, st.w + KICK * c);
             st.last = t;
             const pts = c * (twist ? 2 : 1);
-            ctx.report.score(p.n, pts, hb.x + rand(rng, -0.5, 0.5) * hb.R, hb.y - hb.R * 0.4, twist ? `+${pts} WHOOSH!` : `+${pts}`);
+            ctx.report.score(p.n, pts, hb.x + rand(rng, -0.5, 0.5) * hb.R, hb.y - hb.R * 0.4, twist ? `+${pts} HUSS!` : `+${pts}`);
             ctx.sfx.whoosh();
             st.meter += c / cap;
             if (st.meter >= 1) {
               st.meter = 0;
               st.charges++;
               const b = batteryAt(p.lane);
-              ctx.report.score(p.n, BONUS, b.x, floor - 340 * b.k, `FIREWORKS! +${BONUS}`);
+              ctx.report.score(p.n, BONUS, b.x, floor - 340 * b.k, `TŰZIJÁTÉK! +${BONUS}`);
               ctx.sfx.boom();
               ctx.sfx.cheer();
               launch(p.n, st);
@@ -304,7 +304,7 @@ export default {
               [R, 1],
             ])
               if (sh) circleArrow(g, sh.x + dir * p.s * 0.25, sh.y, p.s * 1.05, t * 4 * dir, p.color);
-            bubble(g, p.head.x, p.head.y - p.s * 1.9, p.s / 95, p.color, '🔄', 'CIRCLES!', t);
+            bubble(g, p.head.x, p.head.y - p.s * 1.9, p.s / 95, p.color, '🔄', 'KÖRÖZZ!', t);
           }
         }
       },

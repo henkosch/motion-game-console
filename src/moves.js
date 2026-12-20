@@ -13,7 +13,7 @@ const pulse = (p, a, b) => (p < a || p > b ? 0 : Math.sin(((p - a) / (b - a)) * 
 /**
  * @typedef {object} Move
  * @property {string} id
- * @property {string} name     a word or two for cards and chips ("Jump")
+ * @property {string} name     a word or two for cards and chips ("Ugrás")
  * @property {string} tell     what the coach says ("Jump up high!")
  * @property {string} icon
  * @property {number} period   seconds the animation takes before it repeats
@@ -25,8 +25,8 @@ const pulse = (p, a, b) => (p < a || p > b ? 0 : Math.sin(((p - a) / (b - a)) * 
 export const MOVES = {
   jump: {
     id: 'jump',
-    name: 'Jump',
-    tell: 'Bend your knees and jump up high!',
+    name: 'Ugrás',
+    tell: 'Hajlítsd be a térded, és ugorj magasra!',
     icon: '⬆️',
     period: 1.2,
     pose(t) {
@@ -38,8 +38,8 @@ export const MOVES = {
   },
   duck: {
     id: 'duck',
-    name: 'Duck',
-    tell: 'Squat down low, like a little frog!',
+    name: 'Lebújás',
+    tell: 'Guggolj le mélyre, mint egy kisbéka!',
     icon: '⬇️',
     period: 2,
     pose(t) {
@@ -50,8 +50,8 @@ export const MOVES = {
   },
   wave: {
     id: 'wave',
-    name: 'Wave',
-    tell: 'Wave your hands all around to pop them!',
+    name: 'Integetés',
+    tell: 'Integess, és pukkaszd ki őket!',
     icon: '👋',
     period: 1,
     pose(t) {
@@ -61,8 +61,8 @@ export const MOVES = {
   },
   reach: {
     id: 'reach',
-    name: 'Reach',
-    tell: 'Reach out with your hands and touch them!',
+    name: 'Nyújtózás',
+    tell: 'Nyújtsd ki a kezed, és érintsd meg őket!',
     icon: '🙌',
     period: 2,
     pose(t) {
@@ -74,8 +74,8 @@ export const MOVES = {
   },
   flap: {
     id: 'flap',
-    name: 'Flap',
-    tell: 'Flap your arms up and down like a bird!',
+    name: 'Szárnycsapás',
+    tell: 'Csapkodj a karoddal, mint egy madár!',
     icon: '🐦',
     period: 0.7,
     pose(t) {
@@ -85,8 +85,8 @@ export const MOVES = {
   },
   glide: {
     id: 'glide',
-    name: 'Glide',
-    tell: 'Hold your arms out wide like an airplane!',
+    name: 'Siklás',
+    tell: 'Tárd szét a karod, mint egy repülő!',
     icon: '✈️',
     period: 2,
     pose(t) {
@@ -95,8 +95,8 @@ export const MOVES = {
   },
   sidestep: {
     id: 'sidestep',
-    name: 'Step',
-    tell: 'Step to the side to get out of the way!',
+    name: 'Oldallépés',
+    tell: 'Lépj oldalra, hogy kikerüld!',
     icon: '↔️',
     period: 2.4,
     pose(t) {
@@ -107,8 +107,8 @@ export const MOVES = {
   },
   pump: {
     id: 'pump',
-    name: 'Throw',
-    tell: 'Put your hand down low, then throw it up high!',
+    name: 'Dobás',
+    tell: 'Engedd le a kezed, majd lendítsd fel magasra!',
     icon: '☝️',
     period: 1.3,
     pose(t) {
@@ -119,8 +119,8 @@ export const MOVES = {
   },
   freeze: {
     id: 'freeze',
-    name: 'Freeze',
-    tell: 'When the music stops, freeze like a statue!',
+    name: 'Szobor',
+    tell: 'Ha elhallgat a zene, dermedj meg, mint egy szobor!',
     icon: '🧊',
     period: 3,
     pose(t) {
@@ -134,8 +134,8 @@ export const MOVES = {
   },
   dance: {
     id: 'dance',
-    name: 'Dance',
-    tell: 'Dance and wiggle while the music plays!',
+    name: 'Tánc',
+    tell: 'Táncolj és riszálj, amíg szól a zene!',
     icon: '💃',
     period: 1,
     pose(t) {
@@ -145,8 +145,8 @@ export const MOVES = {
   },
   hitUp: {
     id: 'hitUp',
-    name: 'Bop',
-    tell: 'Bop it up with your hands!',
+    name: 'Felütés',
+    tell: 'Üsd fel a kezeddel!',
     icon: '🎈',
     period: 0.9,
     pose(t) {
@@ -157,8 +157,8 @@ export const MOVES = {
   },
   circle: {
     id: 'circle',
-    name: 'Arm circles',
-    tell: 'Swing your arms round and round in big circles!',
+    name: 'Karkörzés',
+    tell: 'Rajzolj nagy köröket a karoddal!',
     icon: '🔄',
     period: 1.2,
     pose(t) {
@@ -168,8 +168,8 @@ export const MOVES = {
   },
   run: {
     id: 'run',
-    name: 'High knees',
-    tell: 'Run on the spot and lift your knees up high!',
+    name: 'Térdemelés',
+    tell: 'Fuss helyben, emeld magasra a térded!',
     icon: '🏃',
     period: 0.8,
     pose(t) {
@@ -181,8 +181,8 @@ export const MOVES = {
   },
   jacks: {
     id: 'jacks',
-    name: 'Star jumps',
-    tell: 'Jump your feet apart and throw your arms up, like a star!',
+    name: 'Terpeszugrás',
+    tell: 'Ugorj terpeszbe, és lendítsd fel a karod, mint egy csillag!',
     icon: '⭐',
     period: 1,
     pose(t) {
@@ -193,8 +193,8 @@ export const MOVES = {
   },
   squat: {
     id: 'squat',
-    name: 'Squat',
-    tell: 'Bend your knees and sit down low, then stand up tall!',
+    name: 'Guggolás',
+    tell: 'Guggolj le mélyre, majd egyenesedj fel!',
     icon: '🐸',
     period: 2,
     pose(t) {
@@ -205,8 +205,8 @@ export const MOVES = {
   },
   swipe: {
     id: 'swipe',
-    name: 'Swipe',
-    tell: 'Swipe your hand fast, like a ninja sword!',
+    name: 'Suhintás',
+    tell: 'Suhints a kezeddel, mint egy nindzsa a kardjával!',
     icon: '⚡',
     period: 1.6,
     pose(t) {
@@ -221,8 +221,8 @@ export const MOVES = {
   },
   armsUp: {
     id: 'armsUp',
-    name: 'Arms up',
-    tell: 'Put both arms up high, like this!',
+    name: 'Kézfelnyújtás',
+    tell: 'Emeld magasra mindkét kezed, így!',
     icon: '🙆',
     period: 1.5,
     pose(t) {
@@ -231,8 +231,8 @@ export const MOVES = {
   },
   airplane: {
     id: 'airplane',
-    name: 'Airplane',
-    tell: 'Arms out wide, like an airplane!',
+    name: 'Repülő',
+    tell: 'Tárd szét a karod, mint egy repülő!',
     icon: '✈️',
     period: 1.5,
     pose(t) {
@@ -241,8 +241,8 @@ export const MOVES = {
   },
   handsHead: {
     id: 'handsHead',
-    name: 'Hands on head',
-    tell: 'Put both hands on your head!',
+    name: 'Kéz a fejre',
+    tell: 'Tedd mindkét kezed a fejedre!',
     icon: '🙇',
     period: 1.5,
     pose() {
@@ -252,4 +252,4 @@ export const MOVES = {
 };
 
 /** The kid-friendly colour names of the four player slots, for the coach ("Red player, jump!"). */
-export const SLOT_NAMES = ['Red', 'Blue', 'Yellow', 'Green'];
+export const SLOT_NAMES = ['Piros', 'Kék', 'Sárga', 'Zöld'];

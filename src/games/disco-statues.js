@@ -16,16 +16,16 @@ const FREEZE_PTS = 4;
 const STATUE_PTS = 6;
 const RESULT_SHOW = 1.3; // s the freeze results stay up at the start of the next dance
 const STATUES = ['armsUp', 'airplane', 'handsHead'];
-const STATUE_NAMES = { armsUp: 'ARMS UP!', airplane: 'AIRPLANE!', handsHead: 'HANDS ON HEAD!' };
+const STATUE_NAMES = { armsUp: 'KEZEKET FEL!', airplane: 'REPÜLŐ!', handsHead: 'KÉZ A FEJRE!' };
 const DISCO = ['#ff5d73', '#ffc93c', '#5ee08a', '#3fb6ff', '#b37bff', '#ff8fd8'];
 
 export default {
   id: 'disco-statues',
-  title: 'Disco Statues',
+  title: 'Szobordiszkó',
   icon: '🪩',
   color: '#b37bff',
   moves: ['freeze', 'dance'],
-  howto: ['Dance and wiggle while the lights flash!', 'When it says FREEZE, stop like a statue!', 'Stay frozen to win the big points!'],
+  howto: ['Táncolj, amíg villognak a fények!', 'Ha azt látod, hogy ÁLLJ, dermedj meg!', 'Maradj szobor, és sok pontot kapsz!'],
   layout: 'shared',
   hearts: 0,
   stars: [34, 50, 62],
@@ -108,11 +108,11 @@ export default {
         const x = p.head.x;
         const y = p.head.y - p.s * 1.8;
         if (!s.eligible) {
-          ctx.fx.pop('Dance first! 💃', x, y, '#ffd23f');
+          ctx.fx.pop('Előbb táncolj! 💃', x, y, '#ffd23f');
           continue;
         }
         const super_ = statue && s.statueOk;
-        ctx.report.score(p.n, super_ ? STATUE_PTS : FREEZE_PTS, x, y, super_ ? 'SUPER STATUE!' : 'FROZEN! ❄️');
+        ctx.report.score(p.n, super_ ? STATUE_PTS : FREEZE_PTS, x, y, super_ ? 'SZUPER SZOBOR!' : 'MEGDERMEDTÉL! ❄️');
         ctx.fx.burst(p.sh.x, p.sh.y, '#c9f1ff', 24);
         s.result = { e: super_ ? '🗽' : '🧊', at: ctx.t() };
         happy = true;
@@ -134,7 +134,7 @@ export default {
         if (!twistShown && ctx.progress() >= 0.5) {
           twistShown = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Statue time! 🗽', W / 2, H * 0.45, '#ffd23f');
+          ctx.fx.pop('Szoborjáték! 🗽', W / 2, H * 0.45, '#ffd23f');
         }
         // the music clock
         if (into() >= phaseLen) {
@@ -177,7 +177,7 @@ export default {
             else s.wobble = Math.max(0, s.wobble - dt * 0.5);
             if (s.wobble > WOBBLE_FOR) {
               s.cracked = t;
-              ctx.report.miss(p.n, 'freeze', p.head.x, p.head.y - p.s * 1.8, 'WOBBLE!');
+              ctx.report.miss(p.n, 'freeze', p.head.x, p.head.y - p.s * 1.8, 'MEGBILLENTÉL!');
               ctx.sfx.wobble();
               ctx.fx.burst(p.sh.x, p.sh.y, '#bfe6ff', 16);
             }
@@ -394,7 +394,7 @@ export default {
               g.translate(p.head.x, top - 60);
               g.rotate(Math.sin((t - s.cracked) * 14) * 0.2);
               g.scale(w, 2 - w);
-              text(g, 'WOBBLE!', 0, 0, { size: 64, color: '#ffd23f' });
+              text(g, 'MEGBILLENTÉL!', 0, 0, { size: 64, color: '#ffd23f' });
               g.restore();
               emoji(g, '🫨', p.head.x + half + 30, top + 20, 70);
             } else emoji(g, '❄️', p.head.x + half, top + 10, 60);
@@ -412,7 +412,7 @@ export default {
             g.strokeStyle = p.color;
             g.stroke();
             g.restore();
-            text(g, '💃 Dance!', p.head.x, top - 85 + bob, { size: 44, color: '#7b2a9e', stroke: null });
+            text(g, '💃 Táncolj!', p.head.x, top - 85 + bob, { size: 44, color: '#7b2a9e', stroke: null });
           }
           // how the last freeze went
           if (phase === 'dance' && s.result && t - s.result.at < RESULT_SHOW) emoji(g, s.result.e, p.head.x, top - 60, 90);
@@ -427,7 +427,7 @@ export default {
           g.translate(cx, cy);
           g.rotate(Math.sin(t * Math.PI * 2) * 0.06);
           g.scale(k, k);
-          const word = 'DANCE!';
+          const word = 'TÁNC!';
           const sz = 120;
           g.font = `900 ${sz}px "Arial Rounded MT Bold","Trebuchet MS",sans-serif`;
           const total = g.measureText(word).width;
@@ -455,14 +455,14 @@ export default {
           g.stroke();
           text(g, String(4 - k), 0, 8, { size: 140, color: '#1f6fae', stroke: null });
           g.restore();
-          text(g, statue ? 'Get ready to be a statue...' : 'Get ready to freeze...', cx, cy + 170, { size: 56, color: '#bfe6ff' });
+          text(g, statue ? 'Mindjárt szobor leszel…' : 'Készülj a megállásra…', cx, cy + 170, { size: 56, color: '#bfe6ff' });
         } else {
           const age = into();
           const k = age < 0.3 ? 0.6 + (age / 0.3) * 0.6 : 1.2 - Math.min(0.2, (age - 0.3) * 0.5);
           g.save();
           g.translate(cx, cy);
           g.scale(k, k);
-          text(g, 'FREEZE!', 0, 0, { size: 150, color: '#e8fbff', stroke: '#1f6fae' });
+          text(g, 'ÁLLJ!', 0, 0, { size: 150, color: '#e8fbff', stroke: '#1f6fae' });
           g.restore();
           emoji(g, '🧊', cx - 400, cy, 110);
           emoji(g, '🧊', cx + 400, cy, 110);
@@ -489,7 +489,7 @@ export default {
           g.strokeStyle = '#ffd23f';
           g.stroke();
           g.restore();
-          text(g, 'STATUE:', x, y + 46, { size: 46, color: '#7b2a9e', stroke: null });
+          text(g, 'SZOBOR:', x, y + 46, { size: 46, color: '#7b2a9e', stroke: null });
           drawDemo(g, statue, t, x, y + 340, 62, 3);
           text(g, STATUE_NAMES[statue], x, y + 390, { size: 40, color: '#b8304a', stroke: null, maxW: 320 });
         }

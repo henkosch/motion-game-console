@@ -19,11 +19,11 @@ const FONT = '"Arial Rounded MT Bold","Trebuchet MS",sans-serif';
 
 export default {
   id: 'sky-flap',
-  title: 'Sky Flap',
+  title: 'Égi szárnyalás',
   icon: '🪽',
   color: '#5ec8ff',
   moves: ['flap', 'glide'],
-  howto: ['Flap your arms to fly up and catch the stars!', 'Storm cloud coming? Hold your arms out wide to glide.', 'Arms down and you sink!'],
+  howto: ['Csapkodj a karoddal a csillagokért!', 'Viharfelhő jön? Tárd szét a karod, és siklj!', 'Engedd le a karod, ha süllyedni akarsz!'],
   layout: 'columns',
   hearts: 0,
   stars: [16, 32, 48],
@@ -75,7 +75,7 @@ export default {
         if (!twist && ctx.progress() >= 0.5) {
           twist = true;
           ctx.sfx.cheer();
-          ctx.fx.pop('Sunset! Golden stars! ⭐', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop('Naplemente! Aranycsillagok! ⭐', W / 2, H * 0.3, '#ffd23f');
           for (const f of fly.values()) for (const it of f.items) if (it.alt > f.alt + 300 && rng() < 0.3) it.gold = true;
         }
         for (const p of players) {
@@ -112,7 +112,7 @@ export default {
               if (it.got || Math.abs(it.alt - f.alt) > CATCH) continue;
               it.got = true;
               const x = p.lane.cx + it.dx * p.lane.w;
-              ctx.report.score(p.n, it.gold ? 3 : 1, x, p.sh.y - 60, it.gold ? 'Golden! +3' : '+1');
+              ctx.report.score(p.n, it.gold ? 3 : 1, x, p.sh.y - 60, it.gold ? 'Arany! +3' : '+1');
               ctx.fx.burst(x, p.sh.y, it.gold ? '#ffd23f' : '#fff6b0', it.gold ? 24 : 14);
               if (it.gold) ctx.sfx.gold();
               else ctx.sfx.star();
@@ -137,14 +137,14 @@ export default {
                 st.zapped = true;
                 f.spin = 1.6;
                 f.vy = -280;
-                ctx.report.miss(p.n, 'glide', p.head.x, p.head.y - p.s * 1.6, 'BZZT! Dizzy!');
+                ctx.report.miss(p.n, 'glide', p.head.x, p.head.y - p.s * 1.6, 'ZUTTY! Szédülök!');
                 ctx.sfx.bonk();
                 ctx.fx.burst(p.head.x, p.head.y, '#ffe066', 22);
               }
             }
             if (s.u >= 1) {
               if (!st.zapped && st.frames > 0 && st.glide >= st.frames * 0.5) {
-                ctx.report.score(p.n, 2, p.head.x, p.head.y - p.s * 1.6, 'Smooth glide! +2');
+                ctx.report.score(p.n, 2, p.head.x, p.head.y - p.s * 1.6, 'Szép siklás! +2');
                 ctx.sfx.whoosh();
               }
               f.storm = null;
@@ -309,8 +309,8 @@ export default {
           // cues: GLIDE while a storm is about; FLAP when sinking
           const x = p.head.x;
           const y = p.head.y - p.s * 1.75;
-          if (s && s.u < 0.75) bubble(g, x, y, k, p.color, '✈️', 'GLIDE!', '#ffe9a8', t);
-          else if (f.energy < 0.35) bubble(g, x, y, k, p.color, '🐦', 'FLAP!', '#ffffff', t);
+          if (s && s.u < 0.75) bubble(g, x, y, k, p.color, '✈️', 'SIKLÁS!', '#ffe9a8', t);
+          else if (f.energy < 0.35) bubble(g, x, y, k, p.color, '🐦', 'REPÜLJ!', '#ffffff', t);
         }
       },
 

@@ -17,11 +17,11 @@ const hitHalf = (rock, s) => rock.r * 0.8 + 0.45 * s;
 
 export default {
   id: 'volcano-escape',
-  title: 'Volcano Escape',
+  title: 'Menekülés a vulkántól',
   icon: '🌋',
   color: '#e76f51',
   moves: ['sidestep'],
-  howto: ['Rocks fly out of the volcano.', 'Watch for the ! sign on the ground...', 'then step out of the way!'],
+  howto: ['Kövek repülnek ki a vulkánból.', 'Keresd a felkiáltójelet a földön,', 'aztán lépj félre!'],
   layout: 'shared',
   hearts: 5,
   stars: [18, 38, 58],
@@ -64,7 +64,7 @@ export default {
     function lavaBurst(players) {
       ctx.sfx.boom();
       ctx.fx.shake(16);
-      ctx.fx.pop('LAVA BURST!', W / 2, H * 0.4, '#ffb347');
+      ctx.fx.pop('LÁVAKITÖRÉS!', W / 2, H * 0.4, '#ffb347');
       const warn = warnFor(ctx.level()) + 0.6;
       const xs = [];
       const gap = 2 * (90 * 0.8 + 0.45 * 90) + 2.4 * 90; // two hit zones plus room for a kid between them
@@ -131,11 +131,11 @@ export default {
           for (const p of live) {
             if (under(rock, p)) {
               ctx.report.hit(p.n, p.head.x, p.head.y);
-              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, 'BONK!');
+              ctx.report.miss(p.n, 'sidestep', p.head.x, p.head.y - p.s * 1.3, 'KOPP!');
               ctx.sfx.bonk();
               dizzy.set(p.n, t + 1.2);
             } else if (rock.threat.has(p.n)) {
-              ctx.report.score(p.n, rock.pts, p.head.x, p.head.y - p.s * 1.3, rock.pts > 1 ? 'SUPER DODGE!' : 'DODGED!');
+              ctx.report.score(p.n, rock.pts, p.head.x, p.head.y - p.s * 1.3, rock.pts > 1 ? 'SZÉP KITÉRÉS!' : 'KITÉRTÉL!');
               ctx.sfx.score();
             }
           }

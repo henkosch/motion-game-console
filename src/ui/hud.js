@@ -110,7 +110,7 @@ export function drawLost(ctx, slots, now) {
     const y = H - 150 - i * 120;
     panel(ctx, W / 2 - 520, y - 50, 1040, 100, { fill: 'rgba(255,255,255,0.95)', edge: look.color });
     emoji(ctx, '👋', W / 2 - 460, y, 56);
-    text(ctx, `${look.name} player, come back! Stand in your spot, arms out.`, W / 2 + 30, y + 2, { size: 38, color: look.dark, stroke: null, maxW: 900 });
+    text(ctx, `${look.name}, gyere vissza! Állj a helyedre, tárd szét a karod!`, W / 2 + 30, y + 2, { size: 38, color: look.dark, stroke: null, maxW: 900 });
   });
 }
 
@@ -179,8 +179,8 @@ function drawRush(ctx, host, now) {
     ctx.translate(W / 2, H * 0.52); // below the coach's tip card
     ctx.scale(s, s);
     panel(ctx, -560, -95, 1120, 190, { r: 40, fill: 'rgba(220, 60, 20, 0.95)', edge: '#ffd23f' });
-    text(ctx, `⚡ FINAL ${Math.round(host.rushSec)} SECONDS! ⚡`, 0, -25, { size: 78, color: '#fff' });
-    text(ctx, 'Faster, faster!', 0, 52, { size: 46, color: '#ffe66d' });
+    text(ctx, `⚡ AZ UTOLSÓ ${Math.round(host.rushSec)} MÁSODPERC! ⚡`, 0, -25, { size: 78, color: '#fff' });
+    text(ctx, 'Gyorsabban, gyorsabban!', 0, 52, { size: 46, color: '#ffe66d' });
     ctx.restore();
   }
 }

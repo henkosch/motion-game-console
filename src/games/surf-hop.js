@@ -8,11 +8,11 @@ const WINDOW_LATE = 0.2;
 
 export default {
   id: 'surf-hop',
-  title: 'Surf Hop',
+  title: 'Hullámugrás',
   icon: '🌊',
   color: '#00b4d8',
   moves: ['jump'],
-  howto: ['Waves roll along the beach.', 'Watch the 3, 2, 1 above your head...', 'then JUMP over the wave!'],
+  howto: ['Hullámok érkeznek a partra.', 'Figyeld a számokat a fejed fölött,', 'aztán ugord át a hullámot!'],
   layout: 'shared',
   hearts: 0,
   stars: [12, 28, 45],
@@ -62,11 +62,11 @@ export default {
             const when = t - WINDOW_LATE - jumpedAt; // how long before the wave reached them they took off
             if (p.airborne || (when >= -0.05 && when <= WINDOW_EARLY + WINDOW_LATE)) {
               const perfect = Math.abs(when - 0.15) < 0.18;
-              ctx.report.score(p.n, perfect ? 2 : 1, p.head.x, p.head.y - p.s * 1.4, perfect ? 'PERFECT!' : 'NICE JUMP!');
+              ctx.report.score(p.n, perfect ? 2 : 1, p.head.x, p.head.y - p.s * 1.4, perfect ? 'TÖKÉLETES!' : 'SZÉP UGRÁS!');
               ctx.sfx.boing();
               result.set(p.n, { text: perfect ? '⭐' : '👍', until: t + 0.8 });
             } else {
-              ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.4, 'SPLASH!');
+              ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.4, 'CSOBB!');
               ctx.sfx.splash();
               ctx.fx.burst(p.hip.x, floor - 40, '#bfe6ff', 20);
               result.set(p.n, { text: '💦', until: t + 0.8 });
@@ -149,7 +149,7 @@ export default {
           }
           const e = eta(p.hip.x);
           if (e > 3 || e < -0.1) continue;
-          const label = e < 0.45 ? 'JUMP!' : String(Math.ceil(e));
+          const label = e < 0.45 ? 'UGORJ!' : String(Math.ceil(e));
           const hot = e < 0.45;
           g.save();
           g.translate(x, y);

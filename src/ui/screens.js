@@ -39,15 +39,15 @@ export function workoutPlan(rand = Math.random) {
 
 /** The moves we count, with how to say them. */
 export const MOVE_COUNTS = [
-  ['jumps', '🦘', 'jumps'],
-  ['jacks', '⭐', 'star jumps'],
-  ['squats', '🐸', 'squats'],
-  ['knees', '🏃', 'knee lifts'],
-  ['flaps', '🐦', 'flaps'],
-  ['circles', '🔄', 'arm circles'],
-  ['swipes', '⚡', 'swipes'],
-  ['throws', '☝️', 'throws'],
-  ['steps', '↔️', 'steps'],
+  ['jumps', '🦘', 'ugrás'],
+  ['jacks', '⭐', 'terpeszugrás'],
+  ['squats', '🐸', 'guggolás'],
+  ['knees', '🏃', 'térdemelés'],
+  ['flaps', '🐦', 'szárnycsapás'],
+  ['circles', '🔄', 'karkörzés'],
+  ['swipes', '⚡', 'suhintás'],
+  ['throws', '☝️', 'dobás'],
+  ['steps', '↔️', 'oldalazás'],
 ];
 
 /** "12 jumps · 30 flaps" for the biggest few. */
@@ -82,7 +82,7 @@ function hint(g, s, y = H - 52) {
 }
 
 function backBtn(x = 40, y = H - 150) {
-  return { id: 'back', x, y, w: 260, h: 110, label: 'Back', icon: '⬅️', color: '#4a4f7a' };
+  return { id: 'back', x, y, w: 260, h: 110, label: 'Vissza', icon: '⬅️', color: '#4a4f7a' };
 }
 
 // ---------------------------------------------------------------------------------------------- boot
@@ -93,11 +93,11 @@ export const boot = {
   buttons(app) {
     if (app.bootError) {
       return [
-        { id: 'retry', x: W / 2 - 440, y: 640, w: 420, h: 130, label: 'Try again', icon: '🔄', color: '#4b55c9' },
-        { id: 'mouse', x: W / 2 + 20, y: 640, w: 420, h: 130, label: 'Play with mouse', icon: '🖱️', color: '#7a4bc9' },
+        { id: 'retry', x: W / 2 - 440, y: 640, w: 420, h: 130, label: 'Újra', icon: '🔄', color: '#4b55c9' },
+        { id: 'mouse', x: W / 2 + 20, y: 640, w: 420, h: 130, label: 'Játék egérrel', icon: '🖱️', color: '#7a4bc9' },
       ];
     }
-    return [{ id: 'start', x: W / 2 - 300, y: 640, w: 600, h: 150, label: app.ready ? 'Start!' : 'Getting ready...', icon: '▶️', color: app.ready ? '#2e9e5b' : '#4a4f7a', disabled: !app.ready, primary: true }];
+    return [{ id: 'start', x: W / 2 - 300, y: 640, w: 600, h: 150, label: app.ready ? 'Indítás!' : 'Készülődés…', icon: '▶️', color: app.ready ? '#2e9e5b' : '#4a4f7a', disabled: !app.ready, primary: true }];
   },
   select(app, id) {
     if (id === 'start') app.go('home');
@@ -107,19 +107,19 @@ export const boot = {
   draw(app, g, now) {
     backdrop(g, now);
     for (let i = 0; i < 4; i++) mascot(g, i + 1, W / 2 - 450 + i * 300, 560, 46, now);
-    text(g, 'motion-console', W / 2, 160, { size: 120, color: UI.accent });
-    text(g, 'Move your body to play!', W / 2, 260, { size: 48, color: UI.dim });
-    const status = app.bootError ? `😕 ${app.bootError}` : app.ready ? (app.mouseMode ? 'Mouse mode: no camera needed' : 'Camera ready!') : app.bootStatus;
+    text(g, 'Mozgásra fel!', W / 2, 160, { size: 120, color: UI.accent });
+    text(g, 'Mozogj és játssz!', W / 2, 260, { size: 48, color: UI.dim });
+    const status = app.bootError ? `😕 ${app.bootError}` : app.ready ? (app.mouseMode ? 'Egérrel játszol, nem kell kamera.' : 'A kamera készen áll!') : app.bootStatus;
     text(g, status, W / 2, 860, { size: 40, color: app.bootError ? '#ffb0b0' : UI.text, maxW: 1700 });
     app.menu.draw(g, boot.buttons(app), now);
-    hint(g, 'Tap, click or press Enter to start. Nothing you do here leaves this computer.');
+    hint(g, 'Koppints, kattints vagy nyomj Entert! Minden adat ezen a gépen marad.');
   },
 };
 
 // ---------------------------------------------------------------------------------------------- home
 export const home = {
   enter(app) {
-    say('Raise your hand and hold it still on a button to press it.', { interrupt: true });
+    say('Emeld fel a kezed, és tartsd a gomb fölött a választáshoz!', { interrupt: true });
   },
   buttons(app) {
     const w = 390;
@@ -130,10 +130,10 @@ export const home = {
     const n = app.roster.players.length;
     const mins = Math.round((5 * (app.settings.roundSec + 15)) / 60);
     return [
-      { id: 'workout', x: x0, y, w, h, big: true, icon: '🏋️', label: 'Workout', sub: `5 games, about ${mins} min`, color: '#e8590c', primary: true },
-      { id: 'play', x: x0 + (w + gap), y, w, h, big: true, icon: '🎮', label: 'Free play', sub: n ? `${n} player${n > 1 ? 's' : ''} ready` : 'Pick any game', color: '#2e9e5b' },
-      { id: 'players', x: x0 + 2 * (w + gap), y, w, h, big: true, icon: '👨‍👩‍👧', label: 'Players', sub: 'Who is playing?', color: '#c94b7d' },
-      { id: 'settings', x: x0 + 3 * (w + gap), y, w, h, big: true, icon: '⚙️', label: 'Settings', sub: 'Time, voice, sound', color: '#4b55c9' },
+      { id: 'workout', x: x0, y, w, h, big: true, icon: '🏋️', label: 'Edzés', sub: `5 játék, kb. ${mins} perc`, color: '#e8590c', primary: true },
+      { id: 'play', x: x0 + (w + gap), y, w, h, big: true, icon: '🎮', label: 'Szabad játék', sub: n ? `${n} játékos kész` : 'Válassz játékot!', color: '#2e9e5b' },
+      { id: 'players', x: x0 + 2 * (w + gap), y, w, h, big: true, icon: '👨‍👩‍👧', label: 'Játékosok', sub: 'Ki játszik?', color: '#c94b7d' },
+      { id: 'settings', x: x0 + 3 * (w + gap), y, w, h, big: true, icon: '⚙️', label: 'Beállítások', sub: 'Idő, beszéd, hang', color: '#4b55c9' },
     ];
   },
   select(app, id) {
@@ -146,17 +146,17 @@ export const home = {
   },
   draw(app, g, now) {
     backdrop(g, now);
-    title(g, 'motion-console', 130, 96);
+    title(g, 'Mozgásra fel!', 130, 96);
     app.menu.draw(g, home.buttons(app), now);
-    hint(g, app.mouseMode ? 'Mouse mode: click a button. Keys: arrows + Enter.' : '✋ Raise your hand to point, then hold still on a button.', H - 140);
-    hint(g, 'Grown-ups: arrow keys + Enter, Esc to go back, P to pause, F for full screen.');
+    hint(g, app.mouseMode ? 'Kattints egy gombra, vagy használd a nyilakat és az Entert!' : '✋ Emeld fel a kezed, és tartsd a gomb fölött!', H - 140);
+    hint(g, 'Felnőtteknek · Nyilak és Enter · Esc – vissza · P – szünet · F – teljes képernyő');
   },
 };
 
 // ---------------------------------------------------------------------------------------------- players
 export const players = {
   enter(app) {
-    say('How many players?', { interrupt: true });
+    say('Hányan játszotok?', { interrupt: true });
   },
   buttons() {
     const w = 360;
@@ -174,7 +174,7 @@ export const players = {
         draw: (g, b, focus, t) => {
           panel(g, b.x, b.y, b.w, b.h, { fill: focus ? PLAYER[i].color : 'rgba(30,32,80,0.9)', edge: focus ? '#fff' : PLAYER[i].color });
           text(g, String(k), b.x + b.w / 2, b.y + 90, { size: 120 });
-          text(g, k === 1 ? 'player' : 'players', b.x + b.w / 2, b.y + 170, { size: 40, color: focus ? '#fff' : UI.dim });
+          text(g, 'játékos', b.x + b.w / 2, b.y + 170, { size: 40, color: focus ? '#fff' : UI.dim });
           for (let j = 0; j < k; j++) mascot(g, j + 1, b.x + b.w / 2 + (j - (k - 1) / 2) * (k > 2 ? 78 : 110), b.y + b.h - 40, k > 2 ? 22 : 30, t);
         },
       })),
@@ -195,7 +195,7 @@ export const players = {
   },
   draw(app, g, now) {
     backdrop(g, now);
-    title(g, 'How many players?');
+    title(g, 'Hányan játszotok?');
     app.menu.draw(g, players.buttons(), now);
   },
 };
@@ -207,19 +207,19 @@ export const claim = {
     app.claimMode = arg?.mode ?? 'new';
     app.roster.openClaim();
     app.claimDoneAt = null;
-    say('Everyone playing: stand on your color, and put your arms out like an airplane!', { interrupt: true });
+    say('Álljatok a saját színetekre, és tárjátok szét a karotokat, mint egy repülő!', { interrupt: true });
   },
   update(app) {
     for (const e of app.rosterEvents) {
       if (e.type === 'claim' || e.type === 'back') {
         sfx.lock();
-        say(`${PLAYER[e.n - 1].name} player is ready!`);
+        say(`${PLAYER[e.n - 1].name} játékos kész!`);
       }
     }
     const empty = app.roster.emptySlots.length;
     if (!empty && app.claimDoneAt === null) {
       app.claimDoneAt = app.now;
-      say("Everyone's ready! Let's play!");
+      say("Mindenki készen áll! Kezdjük!");
     }
     if (app.claimDoneAt !== null && app.now - app.claimDoneAt > 2) claim.finish(app);
   },
@@ -237,7 +237,7 @@ export const claim = {
     const n = app.roster.players.length;
     return [
       backBtn(),
-      { id: 'go', x: W - 520, y: H - 150, w: 480, h: 110, label: n ? `Play with ${n}` : 'Waiting...', icon: '▶️', color: '#2e9e5b', disabled: !n, primary: true },
+      { id: 'go', x: W - 520, y: H - 150, w: 480, h: 110, label: n ? `Indítás (${n} fő)` : 'Várunk…', icon: '▶️', color: '#2e9e5b', disabled: !n, primary: true },
     ];
   },
   select(app, id) {
@@ -260,8 +260,8 @@ export const claim = {
   },
   draw(app, g, now) {
     backdrop(g, now, 200);
-    title(g, app.claimMode === 'add' ? 'New player: find your spot!' : 'Find your spot!', 90);
-    text(g, 'Stand on your colour, then put your arms out like an airplane ✈️', W / 2, 180, { size: 44, maxW: 1700 });
+    title(g, app.claimMode === 'add' ? 'Új játékos, keresd meg a helyed!' : 'Keresd meg a helyed!', 90);
+    text(g, 'Állj a saját színedre, és tárd szét a karod, mint egy repülő! ✈️', W / 2, 180, { size: 44, maxW: 1700 });
     // the floor spots
     for (const s of app.roster.slots) {
       const look = PLAYER[s.n - 1];
@@ -288,7 +288,7 @@ export const claim = {
         g.ellipse(cx, H * 0.83, (z.x1 - z.x0) * 0.42 + 14, 84, 0, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
         g.stroke();
       }
-      const label = taken ? `${look.name} ✓` : crowded ? 'One at a time!' : `${look.name}`;
+      const label = taken ? `${look.name} ✓` : crowded ? 'Egyesével!' : `${look.name}`;
       text(g, label, cx, H * 0.83, { size: 46, color: '#fff', stroke: look.dark });
       if (!taken) {
         // a little demo of the airplane over each free spot
@@ -302,10 +302,10 @@ export const claim = {
     for (const s of app.roster.slots) if (s.present && s.px) drawAvatar(g, s.px, { slot: s.n, t: now, face: 'o' });
     if (app.claimDoneAt !== null) {
       panel(g, W / 2 - 480, H / 2 - 90, 960, 180, { fill: 'rgba(46,158,91,0.95)' });
-      text(g, "Everyone's ready! 🎉", W / 2, H / 2, { size: 80 });
+      text(g, "Mindenki kész! 🎉", W / 2, H / 2, { size: 80 });
     }
     app.menu.draw(g, claim.buttons(app), now);
-    if (app.mouseMode) hint(g, 'Mouse mode: move the mouse onto a spot and hold A (arms out).', 250);
+    if (app.mouseMode) hint(g, 'Vidd az egeret egy helyre, és tartsd lenyomva az A gombot a repülőpózhoz!', 250);
   },
 };
 
@@ -313,7 +313,7 @@ export const claim = {
 export const games = {
   enter(app) {
     app.page = app.page ?? 0;
-    say('Pick a game!', { interrupt: true });
+    say('Válassz játékot!', { interrupt: true });
   },
   buttons(app) {
     const pages = Math.ceil(GAMES.length / PER_PAGE);
@@ -333,10 +333,10 @@ export const games = {
       draw: (g, b, focus, t) => gameCard(g, b, def, focus, t, app.best[def.id]),
     }));
     out.push(backBtn(40, H - 140));
-    out.push({ id: 'players', x: 330, y: H - 140, w: 330, h: 110, label: 'Players', icon: '👨‍👩‍👧', color: '#c94b7d' });
+    out.push({ id: 'players', x: 330, y: H - 140, w: 330, h: 110, label: 'Játékosok', icon: '👨‍👩‍👧', color: '#c94b7d' });
     if (pages > 1) {
-      out.push({ id: 'prev', x: W - 640, y: H - 140, w: 280, h: 110, label: 'Prev', icon: '◀️', color: '#4a4f7a', disabled: app.page === 0 });
-      out.push({ id: 'next', x: W - 330, y: H - 140, w: 290, h: 110, label: 'More', icon: '▶️', color: '#4b55c9', disabled: app.page >= pages - 1 });
+      out.push({ id: 'prev', x: W - 640, y: H - 140, w: 280, h: 110, label: 'Előző', icon: '◀️', color: '#4a4f7a', disabled: app.page === 0 });
+      out.push({ id: 'next', x: W - 330, y: H - 140, w: 290, h: 110, label: 'Tovább', icon: '▶️', color: '#4b55c9', disabled: app.page >= pages - 1 });
     }
     return out;
   },
@@ -355,9 +355,9 @@ export const games = {
   },
   draw(app, g, now) {
     backdrop(g, now, 120);
-    title(g, 'Pick a game!', 100);
+    title(g, 'Válassz játékot!', 100);
     const pages = Math.ceil(GAMES.length / PER_PAGE);
-    if (pages > 1) text(g, `Page ${app.page + 1} of ${pages}`, W - 200, 100, { size: 34, color: UI.dim });
+    if (pages > 1) text(g, `${app.page + 1}. oldal / ${pages}`, W - 200, 100, { size: 34, color: UI.dim });
     app.menu.draw(g, games.buttons(app), now);
   },
 };
@@ -383,7 +383,7 @@ function gameCard(g, b, def, focus, t, best) {
   text(g, def.title, b.x + b.w / 2, b.y + 210, { size: 44, maxW: b.w - 30 });
   const moves = def.moves.map((m) => `${MOVES[m].icon} ${MOVES[m].name}`).join('  ');
   text(g, moves, b.x + b.w / 2, b.y + 262, { size: 28, color: '#e6e8ff', maxW: b.w - 30, weight: 700 });
-  if (best) text(g, `${'★'.repeat(best.stars)}${'☆'.repeat(3 - best.stars)}  best ${best.score}`, b.x + b.w / 2, b.y + 302, { size: 26, color: UI.accent, weight: 700 });
+  if (best) text(g, `${'★'.repeat(best.stars)}${'☆'.repeat(3 - best.stars)}  rekord: ${best.score}`, b.x + b.w / 2, b.y + 302, { size: 26, color: UI.accent, weight: 700 });
 }
 
 // ---------------------------------------------------------------------------------------------- howto
@@ -398,7 +398,7 @@ export const howto = {
     if (app.now - app.howtoAt > howtoSecs(app)) howto.select(app, 'go');
   },
   buttons() {
-    return [backBtn(40, H - 150), { id: 'go', x: W - 560, y: H - 170, w: 520, h: 140, label: "Let's go!", icon: '▶️', color: '#2e9e5b', primary: true }];
+    return [backBtn(40, H - 150), { id: 'go', x: W - 560, y: H - 170, w: 520, h: 140, label: "Rajta!", icon: '▶️', color: '#2e9e5b', primary: true }];
   },
   select(app, id) {
     const fromPause = app.howtoFrom === 'pause';
@@ -415,9 +415,9 @@ export const howto = {
     const def = app.game;
     backdrop(g, now, 40);
     emoji(g, def.icon, W / 2 - 360, 110, 100);
-    text(g, def.title, W / 2 + 40, 110, { size: 92, color: UI.accent });
+    text(g, def.title, W / 2 + 40, 110, { size: 92, color: UI.accent, maxW: W - 420 });
     const wk = app.workout;
-    text(g, wk ? `Workout: game ${wk.i + 1} of ${wk.list.length}${wk.i ? '  ·  catch your breath! 😮‍💨' : ''}` : 'How to play', W / 2, 205, { size: 40, color: wk ? UI.accent : UI.dim });
+    text(g, wk ? `Edzés · ${wk.i + 1}. játék (${wk.i + 1}/${wk.list.length})${wk.i ? '  ·  fújd ki magad! 😮‍💨' : ''}` : 'Így játssz!', W / 2, 205, { size: 40, color: wk ? UI.accent : UI.dim });
     // the move, shown by a character
     panel(g, 90, 260, 660, 620, { fill: 'rgba(255,255,255,0.95)' });
     const age = now - app.howtoAt;
@@ -432,7 +432,7 @@ export const howto = {
       wrap(g, line, 950, 345 + i * 190, 840, 54, '#fff');
     });
     const left = Math.max(0, howtoSecs(app) - age);
-    hint(g, `Starting by itself in ${Math.ceil(left)}...`, H - 100);
+    hint(g, `A játék magától indul. Még ${Math.ceil(left)} másodperc…`, H - 100);
     app.menu.draw(g, howto.buttons(), now);
   },
 };
@@ -449,11 +449,11 @@ export const countdown = {
       app.host = new GameHost(app.game, { settings: app.settings, sfx, say, slotCount: app.roster.slots.length });
       app.host.onRush = () => {
         sfx.warn();
-        say(`Final ${Math.round(app.host.rushSec)} seconds! Faster, faster!`, { interrupt: true });
+        say(`Már csak ${Math.round(app.host.rushSec)} másodperc! Gyorsabban!`, { interrupt: true });
       };
       app.host.onTip = (tip) => {
         sfx.coach();
-        say(`${PLAYER[tip.n - 1].name} player! ${MOVES[tip.move].tell}`, { interrupt: true });
+        say(`${PLAYER[tip.n - 1].name} játékos! ${MOVES[tip.move].tell}`, { interrupt: true });
       };
       app.host.start(app.roster.players.map((s) => s.n));
     } else {
@@ -485,8 +485,8 @@ export const countdown = {
     g.fillStyle = 'rgba(10,12,40,0.35)';
     g.fillRect(0, 0, W, H);
     g.restore();
-    text(g, k >= 1 ? String(k) : 'GO!', W / 2, H / 2, { size: 260 * (0.8 + 0.4 * frac), color: UI.accent });
-    text(g, 'Get ready!', W / 2, H / 2 - 220, { size: 60 });
+    text(g, k >= 1 ? String(k) : 'RAJT!', W / 2, H / 2, { size: 260 * (0.8 + 0.4 * frac), color: UI.accent });
+    text(g, 'Készülj!', W / 2, H / 2 - 220, { size: 60 });
   },
 };
 
@@ -550,7 +550,7 @@ export function drawGame(app, g, now) {
 export const pause = {
   enter(app) {
     if (app.host) app.host.clock.running = false;
-    say('Paused.', { interrupt: true });
+    say('Szünet.', { interrupt: true });
   },
   buttons(app) {
     const w = 520;
@@ -559,12 +559,12 @@ export const pause = {
     const x2 = W / 2 + 20;
     const canAdd = app.roster.slots.length < 4;
     return [
-      { id: 'resume', x: x1, y: 300, w, h, label: 'Resume', icon: '▶️', color: '#2e9e5b' },
-      { id: 'restart', x: x2, y: 300, w, h, label: 'Start over', icon: '🔄', color: '#4b55c9' },
-      { id: 'add', x: x1, y: 450, w, h, label: 'Add a player', icon: '➕', color: '#c94b7d', disabled: !canAdd },
-      { id: 'howto', x: x2, y: 450, w, h, label: 'How to play', icon: '❓', color: '#7a4bc9' },
-      { id: 'settings', x: x1, y: 600, w, h, label: 'Settings', icon: '⚙️', color: '#4a4f7a' },
-      { id: 'quit', x: x2, y: 600, w, h, label: 'Other games', icon: '🎮', color: '#a35a2e' },
+      { id: 'resume', x: x1, y: 300, w, h, label: 'Folytatás', icon: '▶️', color: '#2e9e5b' },
+      { id: 'restart', x: x2, y: 300, w, h, label: 'Elölről', icon: '🔄', color: '#4b55c9' },
+      { id: 'add', x: x1, y: 450, w, h, label: 'Új játékos', icon: '➕', color: '#c94b7d', disabled: !canAdd },
+      { id: 'howto', x: x2, y: 450, w, h, label: 'Így játssz!', icon: '❓', color: '#7a4bc9' },
+      { id: 'settings', x: x1, y: 600, w, h, label: 'Beállítások', icon: '⚙️', color: '#4a4f7a' },
+      { id: 'quit', x: x2, y: 600, w, h, label: 'Más játékok', icon: '🎮', color: '#a35a2e' },
     ];
   },
   select(app, id) {
@@ -590,8 +590,8 @@ export const pause = {
     g.fillStyle = 'rgba(10,12,40,0.75)';
     g.fillRect(0, 0, W, H);
     g.restore();
-    title(g, '⏸️  Paused', 170, 100);
-    if (app.host) text(g, `${mmss(app.host.timeLeft)} left in ${app.game.title}`, W / 2, 245, { size: 40, color: UI.dim });
+    title(g, '⏸️  Szünet', 170, 100);
+    if (app.host) text(g, `${app.game.title} · Hátralévő idő: ${mmss(app.host.timeLeft)}`, W / 2, 245, { size: 40, color: UI.dim });
     app.menu.draw(g, pause.buttons(app), now);
   },
 };
@@ -624,9 +624,9 @@ export const results = {
         wk.totals.set(r.n, t);
       }
     }
-    const msg = app.host.ended?.reason === 'hearts' ? 'Out of hearts!' : "Time's up!";
-    if (res.length > 1) say(`${msg} ${PLAYER[top.n - 1].name} player wins with ${top.score} points! Well done, everyone!`, { interrupt: true });
-    else if (top) say(`${msg} You got ${top.score} points and ${top.stars} star${top.stars === 1 ? '' : 's'}! Great job!`, { interrupt: true });
+    const msg = app.host.ended?.reason === 'hearts' ? 'Elfogytak a szívek!' : "Lejárt az idő!";
+    if (res.length > 1) say(`${msg} ${PLAYER[top.n - 1].name} nyert! Pontszáma ${top.score}. Ügyesek voltatok!`, { interrupt: true });
+    else if (top) say(`${msg} ${top.score} pontot és ${top.stars} csillagot szereztél! Ügyes vagy!`, { interrupt: true });
   },
   update(app) {
     // a workout moves on by itself
@@ -638,14 +638,14 @@ export const results = {
     if (wk) {
       const last = wk.i >= wk.list.length - 1;
       return [
-        { id: 'wnext', x: W / 2 - w - 20, y: H - 170, w, h: 130, label: last ? 'Finish!' : 'Next exercise', icon: last ? '🏁' : '⏭️', color: '#e8590c', primary: true },
-        { id: 'wend', x: W / 2 + 20, y: H - 170, w, h: 130, label: 'End workout', icon: '🛑', color: '#4a4f7a' },
+        { id: 'wnext', x: W / 2 - w - 20, y: H - 170, w, h: 130, label: last ? 'Befejezés' : 'Következő feladat', icon: last ? '🏁' : '⏭️', color: '#e8590c', primary: true },
+        { id: 'wend', x: W / 2 + 20, y: H - 170, w, h: 130, label: 'Edzés vége', icon: '🛑', color: '#4a4f7a' },
       ];
     }
     return [
-      { id: 'again', x: W / 2 - w * 1.5 - 40, y: H - 170, w, h: 130, label: 'Play again', icon: '🔄', color: '#2e9e5b' },
-      { id: 'next', x: W / 2 - w / 2, y: H - 170, w, h: 130, label: 'Next game', icon: '⏭️', color: '#4b55c9' },
-      { id: 'games', x: W / 2 + w / 2 + 40, y: H - 170, w, h: 130, label: 'All games', icon: '🎮', color: '#a35a2e' },
+      { id: 'again', x: W / 2 - w * 1.5 - 40, y: H - 170, w, h: 130, label: 'Még egyszer', icon: '🔄', color: '#2e9e5b' },
+      { id: 'next', x: W / 2 - w / 2, y: H - 170, w, h: 130, label: 'Következő játék', icon: '⏭️', color: '#4b55c9' },
+      { id: 'games', x: W / 2 + w / 2 + 40, y: H - 170, w, h: 130, label: 'Összes játék', icon: '🎮', color: '#a35a2e' },
     ];
   },
   select(app, id) {
@@ -671,7 +671,7 @@ export const results = {
   draw(app, g, now) {
     backdrop(g, now, 280);
     const age = now - app.stateAt;
-    title(g, app.host.ended?.reason === 'hearts' ? 'Out of hearts!' : "Time's up!", 90, 90);
+    title(g, app.host.ended?.reason === 'hearts' ? 'Elfogytak a szívek!' : "Lejárt az idő!", 90, 90);
     text(g, `${app.game.icon} ${app.game.title}`, W / 2, 175, { size: 44, color: UI.dim });
     const res = app.results;
     const n = res.length;
@@ -682,7 +682,7 @@ export const results = {
       const podium = [210, 170, 140, 120][i];
       const floor = 720;
       panel(g, x - colW * 0.4, floor - podium, colW * 0.8, podium, { fill: look.color, edge: '#fff' });
-      text(g, i === 0 && n > 1 ? '🏆 1st' : n > 1 ? `${i + 1}${['st', 'nd', 'rd', 'th'][i]}` : '', x, floor - podium + 40, { size: 40 });
+      text(g, i === 0 && n > 1 ? '🏆 1.' : n > 1 ? `${i + 1}.` : '', x, floor - podium + 40, { size: 40 });
       text(g, String(Math.round(r.score * Math.min(1, age / 1.2))), x, floor - podium + (n > 1 ? 100 : 70), { size: 72 });
       mascot(g, r.n, x, floor - podium, Math.min(48, colW * 0.12), now, i === 0 ? 'cheer' : 'wave');
       // stars pop in one by one
@@ -697,9 +697,9 @@ export const results = {
     });
     if (app.workout) {
       const left = Math.max(0, 9 - (now - app.stateAt));
-      text(g, `Workout ${app.workout.i + 1}/${app.workout.list.length}  ·  next in ${Math.ceil(left)}...`, W / 2, H - 205, { size: 30, color: UI.dim });
+      text(g, `Edzés ${app.workout.i + 1}/${app.workout.list.length} · Folytatás ${Math.ceil(left)} másodperc múlva…`, W / 2, H - 205, { size: 30, color: UI.dim });
     }
-    if (app.newBest) text(g, '🎉 New best score! 🎉', W / 2, 250, { size: 50, color: UI.accent, alpha: 0.6 + 0.4 * Math.sin(now * 5) });
+    if (app.newBest) text(g, '🎉 Új rekord! 🎉', W / 2, 250, { size: 50, color: UI.accent, alpha: 0.6 + 0.4 * Math.sin(now * 5) });
     app.menu.draw(g, results.buttons(app), now);
   },
 };
@@ -714,12 +714,12 @@ export const summary = {
     app.summaryMins = mins;
     const all = [...wk.totals.values()];
     const jumps = all.reduce((a, t) => a + (t.moves.jumps ?? 0) + (t.moves.jacks ?? 0), 0);
-    say(`Workout complete! ${mins} minute${mins === 1 ? '' : 's'} of exercise${jumps ? ` and ${jumps} jumps` : ''}. Amazing job, everyone!`, { interrupt: true });
+    say(`Vége az edzésnek! ${mins} perc mozgás${jumps ? ` és ${jumps} ugrás` : ''}. Nagyon ügyesek voltatok!`, { interrupt: true });
   },
   buttons() {
     return [
-      { id: 'again', x: W / 2 - 500, y: H - 170, w: 480, h: 130, label: 'Another workout', icon: '🏋️', color: '#e8590c', primary: true },
-      { id: 'home', x: W / 2 + 20, y: H - 170, w: 480, h: 130, label: 'Home', icon: '🏠', color: '#4a4f7a' },
+      { id: 'again', x: W / 2 - 500, y: H - 170, w: 480, h: 130, label: 'Új edzés', icon: '🏋️', color: '#e8590c', primary: true },
+      { id: 'home', x: W / 2 + 20, y: H - 170, w: 480, h: 130, label: 'Főmenü', icon: '🏠', color: '#4a4f7a' },
     ];
   },
   select(app, id) {
@@ -733,8 +733,8 @@ export const summary = {
   draw(app, g, now) {
     backdrop(g, now, 30);
     const wk = app.workout;
-    title(g, 'Workout complete! 🎉', 100, 90);
-    text(g, `${wk.i >= wk.list.length ? wk.list.length : wk.i + 1} games  ·  about ${app.summaryMins} minute${app.summaryMins === 1 ? '' : 's'} of exercise`, W / 2, 180, { size: 42, color: UI.dim });
+    title(g, 'Vége az edzésnek! 🎉', 100, 90);
+    text(g, `${Math.min(wk.i + 1, wk.list.length)} játék · kb. ${app.summaryMins} perc mozgás`, W / 2, 180, { size: 42, color: UI.dim });
     const rows = [...wk.totals.entries()].sort((a, b) => a[0] - b[0]);
     const n = Math.max(1, rows.length);
     const colW = Math.min(440, (W - 160) / n);
@@ -744,7 +744,7 @@ export const summary = {
       panel(g, x - colW / 2 + 12, 230, colW - 24, 600, { edge: look.color });
       mascot(g, slot, x, 470, 34, now, 'cheer');
       text(g, look.name, x, 510, { size: 40, color: look.color });
-      text(g, `${t.score} point${t.score === 1 ? '' : 's'}  ·  ⭐ ${t.stars}`, x, 565, { size: 34 });
+      text(g, `${t.score} pont  ·  ⭐ ${t.stars}`, x, 565, { size: 34 });
       MOVE_COUNTS.filter(([k]) => t.moves[k] > 0)
         .slice(0, 5)
         .forEach(([k, icon, word], j) => text(g, `${icon} ${t.moves[k]} ${word}`, x, 625 + j * 44, { size: 32, weight: 700, maxW: colW - 50 }));
@@ -762,14 +762,14 @@ export const settings = {
     const s = app.settings;
     const pct = (v) => `${Math.round(v * 100)}%`;
     const rows = [
-      ['roundSec', '⏱️', 'Game length', s.roundSec < 60 ? `${s.roundSec} seconds` : s.roundSec === 60 ? '1 minute' : `${s.roundSec / 60} minutes`],
-      ['difficulty', '📈', 'Difficulty', { easy: 'Easy', normal: 'Normal', hard: 'Hard', auto: 'Auto (adjusts itself)' }[s.difficulty]],
-      ['voice', '🗣️', 'Voice', s.voice ? 'On' : 'Off'],
-      ['music', '🎵', 'Music', pct(s.music)],
-      ['sfx', '🔊', 'Sounds', pct(s.sfx)],
-      ['preview', '📷', 'Camera picture', s.preview ? 'On' : 'Off'],
-      ['camera', '🔁', 'Switch camera', app.cameraName ?? ''],
-      ['fullscreen', '⛶', 'Full screen', document.fullscreenElement ? 'On' : 'Off'],
+      ['roundSec', '⏱️', 'Játékidő', s.roundSec < 60 ? `${s.roundSec} másodperc` : s.roundSec === 60 ? '1 perc' : `${(s.roundSec / 60).toLocaleString('hu-HU')} perc`],
+      ['difficulty', '📈', 'Nehézség', { easy: 'Könnyű', normal: 'Közepes', hard: 'Nehéz', auto: 'Automatikus' }[s.difficulty]],
+      ['voice', '🗣️', 'Felolvasás', s.voice ? 'Be' : 'Ki'],
+      ['music', '🎵', 'Zene', pct(s.music)],
+      ['sfx', '🔊', 'Hangeffektek', pct(s.sfx)],
+      ['preview', '📷', 'Kamerakép', s.preview ? 'Be' : 'Ki'],
+      ['camera', '🔁', 'Kameraváltás', app.cameraName ?? ''],
+      ['fullscreen', '⛶', 'Teljes képernyő', document.fullscreenElement ? 'Be' : 'Ki'],
     ];
     const w = 820;
     const h = 120;
@@ -785,7 +785,7 @@ export const settings = {
       color: '#3a3f7a',
       disabled: id === 'camera' && app.mouseMode,
     }));
-    out.push({ id: 'done', x: W / 2 - 240, y: H - 160, w: 480, h: 120, label: 'Done', icon: '✅', color: '#2e9e5b', primary: true });
+    out.push({ id: 'done', x: W / 2 - 240, y: H - 160, w: 480, h: 120, label: 'Kész', icon: '✅', color: '#2e9e5b', primary: true });
     return out;
   },
   select(app, id) {
@@ -804,7 +804,7 @@ export const settings = {
   },
   draw(app, g, now) {
     backdrop(g, now, 60);
-    title(g, 'Settings', 110);
+    title(g, 'Beállítások', 110);
     app.menu.draw(g, settings.buttons(app), now);
   },
 };

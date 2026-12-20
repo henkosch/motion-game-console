@@ -36,7 +36,7 @@ const app = {
   stateAt: 0,
   now: 0,
   ready: false,
-  bootStatus: 'Starting the camera...',
+  bootStatus: 'Kamera indítása…',
   bootError: '',
   /** @type {any} */ game: null,
   /** @type {any} */ host: null,
@@ -68,7 +68,7 @@ const app = {
   async startCamera() {
     this.bootError = '';
     this.ready = false;
-    this.bootStatus = 'Starting the camera... (allow it when the browser asks)';
+    this.bootStatus = 'Kamera indítása… Ha a böngésző kéri, engedélyezd a kamerát!';
     try {
       const src = new PoseSource({
         video,
@@ -77,16 +77,16 @@ const app = {
       });
       this.source = src;
       const watch = setInterval(() => {
-        if (src.status === 'model') this.bootStatus = 'Loading the body tracker...';
+        if (src.status === 'model') this.bootStatus = 'Mozgásfelismerő betöltése…';
       }, 200);
       await src.start(savedCamera());
       clearInterval(watch);
-      this.cameraName = (await listCameras()).find((c) => c.deviceId === src.stream?.getVideoTracks()[0]?.getSettings().deviceId)?.label ?? 'Camera';
+      this.cameraName = (await listCameras()).find((c) => c.deviceId === src.stream?.getVideoTracks()[0]?.getSettings().deviceId)?.label ?? 'Kamera';
       this.ready = true;
     } catch (err) {
       const name = /** @type {any} */ (err)?.name;
       this.bootError =
-        name === 'NotAllowedError' ? 'The camera is blocked. Allow it in the address bar, or play with the mouse.' : name === 'NotFoundError' ? 'No camera found. Plug one in, or play with the mouse.' : `The camera didn't start (${/** @type {any} */ (err)?.message ?? err}).`;
+        name === 'NotAllowedError' ? 'A kamera le van tiltva. Engedélyezd a címsorban, vagy játssz egérrel!' : name === 'NotFoundError' ? 'Nem találok kamerát. Csatlakoztass egyet, vagy játssz egérrel!' : `Nem indult el a kamera (${/** @type {any} */ (err)?.message ?? err}).`;
     }
   },
 
@@ -107,7 +107,7 @@ const app = {
     const i = cams.findIndex((c) => c.deviceId === cur);
     const next = cams[(i + 1) % cams.length];
     saveCamera(next.deviceId);
-    this.cameraName = next.label || 'Camera';
+    this.cameraName = next.label || 'Kamera';
     await this.source.reopen(next.deviceId);
   },
 
@@ -216,8 +216,8 @@ function draw() {
   if (app.debug) {
     const s = app.source;
     const lines = [
-      `${app.state}  tracker: ${s?.engine ?? '-'} ${s?.model ?? ''}  ${s?.fps ?? 0} fps  ${Math.round(s?.roundTrip ?? 0)} ms`,
-      `slots: ${app.roster.slots.map((sl) => `${sl.n}:${sl.state}`).join(' ')}  others: ${app.roster.others.length}  bystanders: ${app.roster.tracks.length}  emoji: ${app.emojiPictures ? 'pictures' : 'font'}`,
+      `${app.state}  követés: ${s?.engine ?? '-'} ${s?.model ?? ''}  ${s?.fps ?? 0} fps  ${Math.round(s?.roundTrip ?? 0)} ms`,
+      `helyek: ${app.roster.slots.map((sl) => `${sl.n}:${sl.state}`).join(' ')}  egyéb: ${app.roster.others.length}  nézők: ${app.roster.tracks.length}  emoji: ${app.emojiPictures ? 'kép' : 'betűtípus'}`,
     ];
     lines.forEach((l, i) => text(g, l, 20, H - 60 + i * 30, { size: 22, align: 'left', weight: 600 }));
   }
