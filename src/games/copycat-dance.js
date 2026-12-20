@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Copycat Dance: a stage with spotlights and a star dancer on the big screen. The dancer strikes a pose (ARMS
 // UP, AIRPLANE, HANDS ON HEAD); copy it and hold it until your ring fills up to score. Copy pose after pose
 // for a combo streak. The poses change faster over the round, and half-way through, DUCK moves and golden
@@ -55,7 +56,7 @@ export default {
       if (half && !twistShown) {
         twistShown = true;
         ctx.sfx.whoosh();
-        ctx.fx.pop('Golden moves! ⭐', W / 2, H * 0.45, '#ffd23f');
+        ctx.fx.pop(tr('Golden moves! ⭐'), W / 2, H * 0.45, '#ffd23f');
       }
       const pool = [...POSES, ...(half ? ['duck'] : [])].filter((p) => p !== lastPose);
       pose = pick(rng, pool);
@@ -73,7 +74,7 @@ export default {
       for (const p of players) {
         if (p.state !== 'active' || done.has(p.n)) continue;
         // a kind, funny miss: the coach shows the pose after two of them
-        ctx.report.miss(p.n, pose, p.head.x, p.head.y - p.s * 1.8, pick(rng, OOPS));
+        ctx.report.miss(p.n, pose, p.head.x, p.head.y - p.s * 1.8, tr(pick(rng, OOPS)));
         oops.set(p.n, { at: ctx.t(), e: pick(rng, ['🙃', '😜', '🤪']) });
         streak.set(p.n, 0);
       }
@@ -115,7 +116,7 @@ export default {
           const k = (streak.get(p.n) ?? 0) + 1;
           streak.set(p.n, k);
           const pts = (1 + (k >= 3 ? 1 : 0) + (k >= 6 ? 1 : 0)) * (gold ? 2 : 1);
-          const label = gold ? `GOLDEN! +${pts}` : k >= 3 ? `COMBO x${k}!` : 'COPIED!';
+          const label = gold ? tr('GOLDEN! +{0}', pts) : k >= 3 ? tr('COMBO x{0}!', k) : tr('COPIED!');
           ctx.report.score(p.n, pts, p.head.x, p.head.y - p.s * 1.8, label);
           ctx.fx.burst(p.head.x, p.head.y - p.s, gold ? '#ffd23f' : p.color, 22);
           if (gold) ctx.sfx.gold();
@@ -301,9 +302,9 @@ export default {
         if (phase === 'pose') drawDemo(g, pose, holdT(pose, t), cx, top + h - 70, 62, slot);
         else drawDemo(g, 'dance', t, cx, top + h - 70, 62, slot);
         if (gold && phase === 'pose') emoji(g, '👑', cx, top + 80 + Math.sin(t * 6) * 6, 70);
-        text(g, phase === 'pose' ? 'COPY ME!' : 'Ready?', cx, top + 44, { size: 46, color: '#ffd23f' });
+        text(g, phase === 'pose' ? tr('COPY ME!') : tr('Ready?'), cx, top + 44, { size: 46, color: '#ffd23f' });
         if (phase === 'pose') {
-          text(g, NAMES[pose], cx, top + h + 52, { size: 54, color: gold ? '#ffd23f' : '#ffffff', maxW: 520 });
+          text(g, tr(NAMES[pose]), cx, top + h + 52, { size: 54, color: gold ? '#ffd23f' : '#ffffff', maxW: 520 });
           // time left for this pose
           const left = Math.max(0, 1 - into() / phaseLen);
           g.fillStyle = 'rgba(255,255,255,0.35)';

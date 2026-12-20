@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Windmill Power: every player has a big colourful pinwheel windmill in their own lane. Swing your arms round
 // and round in big circles to spin it up; stop and it slowly spins down. The spinning lights up the little
 // house next to it and fills a power battery; when the battery is full it sets off fireworks (a bonus).
@@ -81,7 +82,7 @@ export default {
         if (!twist && ctx.progress() >= 0.5) {
           twist = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('BIG WIND! Circles count double! 🌬️', W / 2, H * 0.32, '#ffffff');
+          ctx.fx.pop(tr('BIG WIND! Circles count double! 🌬️'), W / 2, H * 0.32, '#ffffff');
         }
         const cap = Math.round(PER_CHARGE * Math.min(1.6, level));
         for (const p of players) {
@@ -93,14 +94,14 @@ export default {
             st.w = Math.min(WMAX, st.w + KICK * c);
             st.last = t;
             const pts = c * (twist ? 2 : 1);
-            ctx.report.score(p.n, pts, hb.x + rand(rng, -0.5, 0.5) * hb.R, hb.y - hb.R * 0.4, twist ? `+${pts} WHOOSH!` : `+${pts}`);
+            ctx.report.score(p.n, pts, hb.x + rand(rng, -0.5, 0.5) * hb.R, hb.y - hb.R * 0.4, twist ? tr('+{0} WHOOSH!', pts) : `+${pts}`);
             ctx.sfx.whoosh();
             st.meter += c / cap;
             if (st.meter >= 1) {
               st.meter = 0;
               st.charges++;
               const b = batteryAt(p.lane);
-              ctx.report.score(p.n, BONUS, b.x, floor - 340 * b.k, `FIREWORKS! +${BONUS}`);
+              ctx.report.score(p.n, BONUS, b.x, floor - 340 * b.k, tr('FIREWORKS! +{0}', BONUS));
               ctx.sfx.boom();
               ctx.sfx.cheer();
               launch(p.n, st);
@@ -304,7 +305,7 @@ export default {
               [R, 1],
             ])
               if (sh) circleArrow(g, sh.x + dir * p.s * 0.25, sh.y, p.s * 1.05, t * 4 * dir, p.color);
-            bubble(g, p.head.x, p.head.y - p.s * 1.9, p.s / 95, p.color, '🔄', 'CIRCLES!', t);
+            bubble(g, p.head.x, p.head.y - p.s * 1.9, p.s / 95, p.color, '🔄', tr('CIRCLES!'), t);
           }
         }
       },

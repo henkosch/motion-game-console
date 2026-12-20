@@ -2,6 +2,7 @@
 const KEY = 'mc.settings.v1';
 
 export const DEFAULTS = {
+  language: 'en',
   roundSec: 45, // 30, 45, 60 or 90: short bursts of exercise
   voice: true,
   music: 0.5,
@@ -12,6 +13,7 @@ export const DEFAULTS = {
 };
 
 const CHOICES = {
+  language: ['en', 'hu'],
   roundSec: [30, 45, 60, 90],
   difficulty: ['easy', 'normal', 'hard', 'auto'],
 };

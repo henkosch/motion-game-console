@@ -95,6 +95,13 @@ everyone already playing keeps their place and score.
 pointer). Click or J: jump. Hold D: duck (let go: a squat), A: arms out, U: arms up, H: hands on head,
 F: flap, W: dance, K: high knees, C: arm circles, S: star jumps, X: ninja swipes. T: throw. `?mouse&bots=1` adds a pretend second kid who copies the moves.
 
+## Language
+
+Choose **Settings → Language** to switch between English (the default) and Hungarian (Magyar).
+The change takes effect immediately and is saved in this browser. To switch back, choose
+**Beállítások → Nyelv**. Spoken instructions require a local voice in the selected language.
+If none is available, the console still shows the text and animations.
+
 ## Settings
 
 Game length (30 s, 45 s, 1 min, 1.5 min), difficulty (Easy, Normal, Hard, or Auto: it eases off when kids keep missing and
@@ -109,7 +116,7 @@ in this browser only.
   out to the sides. A grown-up can press "Play with N" to start with the players already locked in.
 - **Slow:** close other tabs and apps. The console switches to a lighter body tracker by itself when the
   computer is slow.
-- **The voice:** a soft female Indian English voice is used when the computer has one (on a Mac: Tara,
+- **English voice:** a soft female Indian English voice is used when the computer has one (on a Mac: Tara,
   Isha or Veena; on Windows: Heera), and only voices installed on this computer, never online ones. Chrome on a
   Mac doesn't offer Tara, so there it uses Samantha; for the Indian voice, play in Safari. To add more, on a Mac: System Settings,
   Accessibility, Spoken Content, System voice, Manage Voices, English (India).

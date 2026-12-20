@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Rocket Star Jumps: every player has a rocket on a launch pad in their lane. Every star jump pumps fuel into it
 // (the gauge on the launch tower fills up and sparkles). A big star at the top of the lane flashes about once a
 // second: a star jump right on the flash is worth a bonus. When the gauge is full: 3, 2, 1, LIFT-OFF! The rocket
@@ -102,7 +103,7 @@ export default {
           twistAt = t;
           ctx.sfx.whoosh();
           ctx.sfx.cheer();
-          ctx.fx.pop('SPACE MODE! 🌌 Catch the comets!', W / 2, H * 0.32, '#c9b8ff');
+          ctx.fx.pop(tr('SPACE MODE! 🌌 Catch the comets!'), W / 2, H * 0.32, '#c9b8ff');
           for (const r of lanes.values()) r.nextComet = t + rand(rng, 1.5, 3);
         }
         const byN = new Map(players.map((p) => [p.n, p]));
@@ -116,7 +117,7 @@ export default {
           const comet = !!r.comet;
           const fuel = comet ? 2 : 1;
           const pts = beat ? 2 : 1;
-          const label = comet ? (beat ? 'Double fuel! On the beat! +2' : 'Double fuel! +1') : beat ? 'On the beat! +2' : '+1';
+          const label = comet ? (beat ? tr('Double fuel! On the beat! +2') : tr('Double fuel! +1')) : beat ? tr('On the beat! +2') : '+1';
           if (r.phase === 'fuel' || r.phase === 'roll') r.fuel = Math.min(r.need, r.fuel + fuel);
           else r.extra = Math.min(needFor(r.no + 1) - 1, r.extra + fuel); // pre-fuel the next rocket
           ctx.report.score(p.n, pts, p.head.x, p.head.y - p.s * 1.5, label);
@@ -139,7 +140,7 @@ export default {
             r.phaseT = t;
             r.counted = 0;
             ctx.sfx.warn();
-            ctx.fx.pop('FULL! Get ready...', padX(r.n), floor - 470 * scaleOf(r.n), '#ffe066');
+            ctx.fx.pop(tr('FULL! Get ready...'), padX(r.n), floor - 470 * scaleOf(r.n), '#ffe066');
           } else if (r.phase === 'count') {
             if (!active) r.phaseT += dt; // wait for a held / missing player
             const step = Math.floor((t - r.phaseT) / COUNT_STEP);
@@ -152,7 +153,7 @@ export default {
               r.phase = 'launch';
               r.phaseT = t;
               const k = scaleOf(r.n);
-              ctx.report.score(r.n, LIFTOFF_PTS, padX(r.n), floor - 480 * k, `LIFT-OFF! +${LIFTOFF_PTS}`);
+              ctx.report.score(r.n, LIFTOFF_PTS, padX(r.n), floor - 480 * k, tr('LIFT-OFF! +{0}', LIFTOFF_PTS));
               ctx.sfx.boom();
               ctx.sfx.whoosh();
               ctx.fx.shake(8);
@@ -332,9 +333,9 @@ export default {
             g.restore();
           }
           starShape(g, bx, by, R * pulse, hit ? '#ffc21a' : '#ffe766', t);
-          if (age < 0.3) label(g, 'JUMP!', bx, by + R * 1.75, 38 * clamp(L.w / 700, 0.8, 1.1), '#ffffff', '#7a4a00');
+          if (age < 0.3) label(g, tr('JUMP!'), bx, by + R * 1.75, 38 * clamp(L.w / 700, 0.8, 1.1), '#ffffff', '#7a4a00');
           // comet banner
-          if (r.comet) label(g, '☄️ DOUBLE FUEL!', L.cx, by + R * 2.6, 40 * clamp(L.w / 700, 0.7, 1.1) * (1 + 0.06 * Math.sin(t * 10)), '#7ff0ff', '#0b0b3b');
+          if (r.comet) label(g, tr('☄️ DOUBLE FUEL!'), L.cx, by + R * 2.6, 40 * clamp(L.w / 700, 0.7, 1.1) * (1 + 0.06 * Math.sin(t * 10)), '#7ff0ff', '#0b0b3b');
           // 3, 2, 1, LIFT-OFF!
           const px = padX(n);
           const u = t - r.phaseT;
@@ -343,7 +344,7 @@ export default {
             const f = (u % COUNT_STEP) / COUNT_STEP;
             badge(g, px, floor - 400 * k - 50, (60 + 30 * (1 - f)) * Math.max(0.8, k), String(num), r.color);
           } else if (r.phase === 'launch' && u < 1.1) {
-            label(g, 'LIFT-OFF!', clamp(px, L.x0 + 170, L.x1 - 170), floor - 520 * k, 64 * Math.max(0.7, k) * (1 + 0.1 * Math.sin(t * 20)), '#ffd23f', '#7a2b00');
+            label(g, tr('LIFT-OFF!'), clamp(px, L.x0 + 170, L.x1 - 170), floor - 520 * k, 64 * Math.max(0.7, k) * (1 + 0.1 * Math.sin(t * 20)), '#ffd23f', '#7a2b00');
           }
         }
         // a little star-jump cue next to anyone who has stopped for a while
@@ -715,6 +716,6 @@ function cue(g, x, y, k, color, t) {
   g.fillStyle = '#d48a00';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText('JUMP!', 0, 44);
+  g.fillText(tr('JUMP!'), 0, 44);
   g.restore();
 }

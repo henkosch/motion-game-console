@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Goal Keeper: the kids are goalkeepers in front of a big goal, with a cheering crowd behind. A cartoon
 // striker far away on the pitch kicks footballs at them, one keeper at a time (round-robin). From the kick, a
 // pulsing ring in the keeper's colour shows where the ball will arrive: high up (reach up), out wide (reach
@@ -45,7 +46,7 @@ export default {
     let twistSaid = false;
     let rushSaid = false;
     let joy = 0; // the crowd's cheering (0..1)
-    let ooh = 0; // the crowd's "Ooooh!" (0..1)
+    let ooh = 0; // the crowd's tr('Ooooh!') (0..1)
 
     const clouds = Array.from({ length: 5 }, (_, i) => ({ x: i * 420 + rand(rng, 0, 200), y: rand(rng, 30, 110), s: rand(rng, 0.7, 1.2) }));
     const fans = [];
@@ -55,7 +56,7 @@ export default {
         fans.push({ x: x + rand(rng, -5, 5), y, skin: pick(rng, SKIN), shirt: pick(rng, SHIRTS), ph: rand(rng, 0, 6.3), flag: rng() < 0.05, hair: rng() < 0.5 });
       }
     }
-    const boards = ['GOAL!', '⚽', 'SAVE!', '🧤', 'SUPER!', '⭐', 'GO GO!', '🏆'];
+    const boards = [tr('GOAL!'), '⚽', tr('SAVE!'), '🧤', tr('SUPER!'), '⭐', tr('GO GO!'), '🏆'];
     const boardCols = ['#ff5d73', '#3fb6ff', '#ffd23f', '#b37bff', '#ff9f43', '#5ee08a', '#e63946', '#00b4d8'];
 
     const active = (players) => players.filter((p) => p.state === 'active');
@@ -115,14 +116,14 @@ export default {
         const k2 = pick(rng, ['high', 'wide', 'low']);
         launch(p, k1, side, T, rng() < goldOdds, 0);
         launch(p, k2, -side, T + DOUBLE_GAP, rng() < goldOdds, 0);
-        ctx.fx.pop('Double shot!', p.head.x, p.head.y - 1.6 * p.s, '#ffd23f');
+        ctx.fx.pop(tr('Double shot!'), p.head.x, p.head.y - 1.6 * p.s, '#ffd23f');
       } else {
         const roll = rng();
         const kind = roll < 0.1 ? 'straight' : roll < 0.37 ? 'high' : roll < 0.64 ? 'wide' : 'low';
         const side = rng() < 0.5 ? -1 : 1;
         const banana = second() && kind !== 'straight' && rng() < 0.35;
         launch(p, kind, side, T, rng() < goldOdds, banana ? side * rand(rng, 160, 260) : 0);
-        if (banana) ctx.fx.pop('Banana shot!', p.head.x, p.head.y - 1.6 * p.s, '#fff27a');
+        if (banana) ctx.fx.pop(tr('Banana shot!'), p.head.x, p.head.y - 1.6 * p.s, '#fff27a');
       }
       ctx.sfx.kick();
       striker.kickAt = t;
@@ -150,7 +151,7 @@ export default {
     function save(b, p, h) {
       const t = ctx.t();
       const pts = b.gold ? 3 : 1;
-      ctx.report.score(p.n, pts, b.x, b.y - b.r - 30, b.gold ? 'GOLDEN SAVE! +3' : pick(rng, SAVE_WORDS));
+      ctx.report.score(p.n, pts, b.x, b.y - b.r - 30, b.gold ? tr('GOLDEN SAVE! +3') : tr(pick(rng, SAVE_WORDS)));
       ctx.fx.burst(b.x, b.y, b.gold ? '#ffd23f' : '#ffffff', b.gold ? 26 : 14);
       if (b.gold) {
         ctx.sfx.gold();
@@ -172,9 +173,9 @@ export default {
       b.x = b.tx;
       b.y = b.ty;
       ripples.push({ x: b.tx, y: b.ty, at: t });
-      if (p && p.state === 'active') ctx.report.miss(p.n, MOVE[b.kind], b.tx, b.ty - b.R - 40, 'GOAL!');
+      if (p && p.state === 'active') ctx.report.miss(p.n, MOVE[b.kind], b.tx, b.ty - b.R - 40, tr('GOAL!'));
       ctx.sfx.whistle();
-      ctx.fx.pop('Ooooh!', clamp(b.tx, 300, W - 300), 250, '#ffffff');
+      ctx.fx.pop(tr('Ooooh!'), clamp(b.tx, 300, W - 300), 250, '#ffffff');
       ooh = 1;
     }
 
@@ -213,12 +214,12 @@ export default {
         if (second() && !twistSaid) {
           twistSaid = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Double shots!', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(tr('Double shots!'), W / 2, H * 0.3, '#ffd23f');
         }
         if (ctx.rush() && !rushSaid) {
           rushSaid = true;
           ctx.sfx.drum(3);
-          ctx.fx.pop('Super shots!', W / 2, H * 0.36, '#fff27a');
+          ctx.fx.pop(tr('Super shots!'), W / 2, H * 0.36, '#fff27a');
         }
 
         // the striker jogs about between kicks

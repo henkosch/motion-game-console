@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Fruit Slice: fruit is tossed up in front of the kids; swipe a hand through it fast, like a ninja sword, to
 // slice it in two. A slow hand just bumps it: it has to be a swipe. Golden fruit is worth 3, three fruits in
 // one quick swipe is a combo, and a bomb puffs soot over your sword for a moment (no slicing until it clears).
@@ -96,7 +97,7 @@ export default {
         soot.set(p.n, ctx.t() + SOOT_SECS);
         ctx.sfx.boom();
         ctx.fx.shake(10);
-        ctx.fx.pop('POOF!', t.x, t.y - 60, '#cfd3da');
+        ctx.fx.pop(tr('POOF!'), t.x, t.y - 60, '#cfd3da');
         for (let i = 0; i < 9; i++) puffs.push({ x: t.x + rand(rng, -40, 40), y: t.y + rand(rng, -40, 40), r: rand(rng, 30, 60), vx: rand(rng, -90, 90), vy: rand(rng, -120, -20), life: 1 });
         blade.trail.length = 0;
         return;
@@ -122,7 +123,7 @@ export default {
       let label = `+${pts}`;
       if (c.count === 3) {
         pts += 3;
-        label = `Combo! +${pts}`;
+        label = tr('Combo! +{0}', pts);
         ctx.sfx.gold();
       } else if (t.kind === 'gold') ctx.sfx.gold();
       ctx.report.score(p.n, pts, t.x, t.y - t.r, label);
@@ -136,7 +137,7 @@ export default {
         if (frenzy() && now - lastFrenzy > FRENZY_EVERY - 1) {
           lastFrenzy = now;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Fruit frenzy!', W / 2, H * 0.3, '#ffe14d');
+          ctx.fx.pop(tr('Fruit frenzy!'), W / 2, H * 0.3, '#ffe14d');
         }
         // tossing
         spawnIn -= dt;

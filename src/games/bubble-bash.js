@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Bubble Bash: bubbles float up from the bottom of the sea; wave your hands to pop them. Gold bubbles are worth
 // 3, rainbow bubbles burst into a shower of little ones, and every 30 seconds there's a bubble storm.
 import { rand, handTouch, shinyBall, sky } from './kit.js';
@@ -53,7 +54,7 @@ export default {
         if (storm() && ctx.t() - lastStorm > STORM_EVERY - 1) {
           lastStorm = ctx.t();
           ctx.sfx.whoosh();
-          ctx.fx.pop('Bubble storm!', W / 2, H * 0.35, '#bfe6ff');
+          ctx.fx.pop(tr('Bubble storm!'), W / 2, H * 0.35, '#bfe6ff');
         }
         spawnIn -= dt;
         if (spawnIn <= 0) {
@@ -87,7 +88,7 @@ export default {
             c.last = ctx.t();
             combos.set(p.n, c);
             const pts = (b.kind === 'gold' ? 3 : b.kind === 'rainbow' ? 2 : 1) + (c.k > 0 && c.k % 5 === 0 ? 2 : 0);
-            ctx.report.score(p.n, pts, b.x, b.y - b.r, c.k % 5 === 0 ? `Combo! +${pts}` : `+${pts}`);
+            ctx.report.score(p.n, pts, b.x, b.y - b.r, c.k % 5 === 0 ? tr('Combo! +{0}', pts) : `+${pts}`);
             ctx.fx.burst(b.x, b.y, b.kind === 'gold' ? '#ffd23f' : '#bfe6ff', b.kind === 'plain' ? 10 : 22);
             if (b.kind === 'gold') ctx.sfx.gold();
             else ctx.sfx.pop();

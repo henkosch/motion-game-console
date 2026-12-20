@@ -1,3 +1,4 @@
+import { tr, setLanguage } from './i18n.js';
 // motion-console: wires the camera (or mouse), the locked roster, the screens and the game loop together.
 import { Roster } from './vision/roster.js';
 import { PoseSource } from './vision/pose.js';
@@ -8,7 +9,7 @@ import { LM } from './vision/landmarks.js';
 import { startLoop } from './engine/clock.js';
 import { loadSettings, loadBest } from './engine/settings.js';
 import { unlock, setVolumes, music } from './engine/audio.js';
-import { setVoiceEnabled, hush, speaking } from './engine/speech.js';
+import { setVoiceLanguage, setVoiceEnabled, hush, speaking } from './engine/speech.js';
 import { Menu } from './ui/menu.js';
 import { SCREENS, drawHandCursor } from './ui/screens.js';
 import { W, H, text } from './ui/theme.js';
@@ -36,7 +37,7 @@ const app = {
   stateAt: 0,
   now: 0,
   ready: false,
-  bootStatus: 'Starting the camera...',
+  bootStatus: tr('Starting the camera...'),
   bootError: '',
   /** @type {any} */ game: null,
   /** @type {any} */ host: null,
@@ -61,6 +62,10 @@ const app = {
   },
 
   applySettings() {
+    setLanguage(this.settings.language);
+    setVoiceLanguage(this.settings.language);
+    document.documentElement.lang = this.settings.language;
+    document.title = tr('motion-console');
     setVolumes({ music: this.settings.music, sfx: this.settings.sfx });
     setVoiceEnabled(this.settings.voice);
   },
@@ -68,7 +73,7 @@ const app = {
   async startCamera() {
     this.bootError = '';
     this.ready = false;
-    this.bootStatus = 'Starting the camera... (allow it when the browser asks)';
+    this.bootStatus = tr('Starting the camera... (allow it when the browser asks)');
     try {
       const src = new PoseSource({
         video,
@@ -77,16 +82,16 @@ const app = {
       });
       this.source = src;
       const watch = setInterval(() => {
-        if (src.status === 'model') this.bootStatus = 'Loading the body tracker...';
+        if (src.status === 'model') this.bootStatus = tr('Loading the body tracker...');
       }, 200);
       await src.start(savedCamera());
       clearInterval(watch);
-      this.cameraName = (await listCameras()).find((c) => c.deviceId === src.stream?.getVideoTracks()[0]?.getSettings().deviceId)?.label ?? 'Camera';
+      this.cameraName = (await listCameras()).find((c) => c.deviceId === src.stream?.getVideoTracks()[0]?.getSettings().deviceId)?.label ?? tr('Camera');
       this.ready = true;
     } catch (err) {
       const name = /** @type {any} */ (err)?.name;
       this.bootError =
-        name === 'NotAllowedError' ? 'The camera is blocked. Allow it in the address bar, or play with the mouse.' : name === 'NotFoundError' ? 'No camera found. Plug one in, or play with the mouse.' : `The camera didn't start (${/** @type {any} */ (err)?.message ?? err}).`;
+        name === 'NotAllowedError' ? tr('The camera is blocked. Allow it in the address bar, or play with the mouse.') : name === 'NotFoundError' ? tr('No camera found. Plug one in, or play with the mouse.') : tr("The camera didn't start ({0}).", /** @type {any} */ (err)?.message ?? err);
     }
   },
 
@@ -107,7 +112,7 @@ const app = {
     const i = cams.findIndex((c) => c.deviceId === cur);
     const next = cams[(i + 1) % cams.length];
     saveCamera(next.deviceId);
-    this.cameraName = next.label || 'Camera';
+    this.cameraName = next.label || tr('Camera');
     await this.source.reopen(next.deviceId);
   },
 

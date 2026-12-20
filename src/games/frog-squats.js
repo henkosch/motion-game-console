@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Frog Squats: every player is a frog-buddy (frog eyes on their avatar) on a lily pad in their own strip of
 // pond. Every squat (down low... and UP!) hops them to the next lily pad: the pond slides along under them and
 // their little frog hops along the row of pads at the bottom towards the island (+3 when they get there). A
@@ -76,7 +77,7 @@ export default {
         if (!twist() && ctx.progress() >= 0.5) {
           twistAt = t;
           ctx.sfx.cheer();
-          ctx.fx.pop('Log bridge! Race to the island! Hops count DOUBLE! 🪵', W / 2, H * 0.3, '#ffe066');
+          ctx.fx.pop(tr('Log bridge! Race to the island! Hops count DOUBLE! 🪵'), W / 2, H * 0.3, '#ffe066');
         }
         for (const p of players) {
           const r = pond(p.n);
@@ -102,19 +103,19 @@ export default {
           r.hopT = t;
           r.splashT = t;
           const pts = twist() ? 2 : 1;
-          ctx.report.score(p.n, pts, p.head.x, p.head.y - p.s * 1.9, twist() ? 'Double hop! +2' : 'Hop! +1');
+          ctx.report.score(p.n, pts, p.head.x, p.head.y - p.s * 1.9, twist() ? tr('Double hop! +2') : tr('Hop! +1'));
           ctx.sfx.boing();
           ctx.fx.burst(p.hip.x, floor + 10, '#bff3ff', 10);
           if (r.track >= TRACK) {
             r.islands++;
             r.islandT = t;
-            ctx.report.score(p.n, ISLAND_PTS, ctx.lane(p.n).x1 - 90, H - 140, `Island! +${ISLAND_PTS}`);
+            ctx.report.score(p.n, ISLAND_PTS, ctx.lane(p.n).x1 - 90, H - 140, tr('Island! +{0}', ISLAND_PTS));
             ctx.sfx.cheer();
           }
           // slow and strong: a gentle tip for someone squatting very fast (never a penalty)
           if (r.fast >= 3 && t - r.slowTip > 8) {
             r.slowTip = t;
-            ctx.fx.pop('Slow and strong! 🐢', p.head.x, p.head.y - p.s * 2.6, '#bfffd0');
+            ctx.fx.pop(tr('Slow and strong! 🐢'), p.head.x, p.head.y - p.s * 2.6, '#bfffd0');
           }
           // the fly right above you? GULP!
           if (r.fly && !r.fly.caught) {
@@ -124,7 +125,7 @@ export default {
               r.flies++;
               r.tongue = { t0: t, x: fp.x, y: fp.y };
               const gold = r.fly.gold;
-              ctx.report.score(p.n, gold ? GOLD_PTS : FLY_PTS, fp.x, fp.y - 50, gold ? `Golden dragonfly! +${GOLD_PTS}` : `GULP! +${FLY_PTS}`);
+              ctx.report.score(p.n, gold ? GOLD_PTS : FLY_PTS, fp.x, fp.y - 50, gold ? tr('Golden dragonfly! +{0}', GOLD_PTS) : tr('GULP! +{0}', FLY_PTS));
               ctx.fx.burst(fp.x, fp.y, gold ? '#ffd23f' : '#ff9ec7', gold ? 24 : 14);
               if (gold) ctx.sfx.gold();
               else ctx.sfx.pop();
@@ -303,9 +304,9 @@ export default {
           const y = p.head.y + p.s * 0.2;
           const rest = clamp(0.9 / ctx.level(), 0.5, 1.0);
           const flyHere = r.fly && !r.fly.caught && flyPos(r, t).phase !== 'out';
-          if (p.ducking) cueBubble(g, x, y, k, p.color, '⬆️', flyHere ? 'UP! Gulp!' : 'and UP!', '#ffe066', t, 14);
-          else if (t - r.lastHop < rest) cueBubble(g, x, y, k, p.color, '😄', 'Ribbit!', '#c9f7c9', t, 0);
-          else cueBubble(g, x, y + Math.sin(t * 3) * 10, k, p.color, '⬇️', 'DOWN...', '#ffffff', t, 4);
+          if (p.ducking) cueBubble(g, x, y, k, p.color, '⬆️', flyHere ? tr('UP! Gulp!') : tr('and UP!'), '#ffe066', t, 14);
+          else if (t - r.lastHop < rest) cueBubble(g, x, y, k, p.color, '😄', tr('Ribbit!'), '#c9f7c9', t, 0);
+          else cueBubble(g, x, y + Math.sin(t * 3) * 10, k, p.color, '⬇️', tr('DOWN...'), '#ffffff', t, 4);
         }
       },
 

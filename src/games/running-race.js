@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Running Race: every player has a running track in their own lane, seen from the side. Run on the spot,
 // lifting your knees: every knee lift is a stride and the track rushes past (stop and you slow down). Hurdles
 // come along the track with a 3-2-1 count above your head: JUMP over them (a missed one is a funny wobble and
@@ -87,7 +88,7 @@ export default {
         if (!twist && ctx.progress() >= 0.5) {
           twist = true;
           ctx.sfx.cheer();
-          ctx.fx.pop('SPRINT! Run fast for double points! ⚡', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(tr('SPRINT! Run fast for double points! ⚡'), W / 2, H * 0.3, '#ffd23f');
         }
         for (const p of players) {
           const r = state(p.n);
@@ -115,7 +116,7 @@ export default {
           if (Math.floor(r.d / LAP_M) > Math.floor(before / LAP_M)) {
             r.laps = Math.floor(r.d / LAP_M);
             r.lapAt = t;
-            ctx.report.score(p.n, LAP_BONUS, p.head.x, p.head.y - p.s * 2.2, `LAP ${r.laps}! +${LAP_BONUS}`);
+            ctx.report.score(p.n, LAP_BONUS, p.head.x, p.head.y - p.s * 2.2, tr('LAP {0}! +{1}', r.laps, LAP_BONUS));
             ctx.sfx.cheer();
             for (let i = 0; i < 4; i++) ctx.fx.burst(p.lane.x0 + p.lane.w * (0.2 + i * 0.2), H * 0.25, CONFETTI[i], 16);
             if (players.length === 1) {
@@ -127,7 +128,7 @@ export default {
           const nh = nextHurdle(r);
           if (p.jumped && nh && !nh.h.cleared && nh.gap > -0.6 && nh.gap < zone(r)) {
             const perfect = eta(r, nh.gap) < 0.6;
-            clear(p, r, nh.h, perfect ? 'PERFECT HOP! +2' : 'HOP! +2');
+            clear(p, r, nh.h, perfect ? tr('PERFECT HOP! +2') : tr('HOP! +2'));
           }
           // passing a hurdle: cleared (or still in the air) is great, otherwise a funny wobble
           for (const h of r.hurdles) {
@@ -135,14 +136,14 @@ export default {
             h.judged = true;
             if (h.cleared) continue;
             if (p.airborne) {
-              clear(p, r, h, 'HIGH JUMP! +2');
+              clear(p, r, h, tr('HIGH JUMP! +2'));
               continue;
             }
             h.fallen = true;
             r.stumble = t + STUMBLE;
             r.v = Math.min(r.v, 1);
             r.result = { text: '💫', until: t + STUMBLE };
-            ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.6, OOPS[Math.floor(rng() * OOPS.length)]);
+            ctx.report.miss(p.n, 'jump', p.head.x, p.head.y - p.s * 1.6, tr(OOPS[Math.floor(rng() * OOPS.length)]));
             ctx.sfx.bonk();
             ctx.fx.burst(p.hip.x + p.s * 0.6, floor - 20, '#f0d9a8', 14);
           }
@@ -348,7 +349,7 @@ export default {
             const e = eta(r, nh.gap);
             const hot = nh.gap < zone(r) * 0.75 && (e < 0.7 || nh.gap < 1.6);
             if (hot || e < 3.2) {
-              countdown(g, x, y, k, p.color, hot ? 'JUMP!' : String(Math.ceil(e)), hot, t);
+              countdown(g, x, y, k, p.color, hot ? tr('JUMP!') : String(Math.ceil(e)), hot, t);
               continue;
             }
           }
@@ -462,7 +463,7 @@ function finish(g, x, top, floor, k, t) {
   g.font = `900 ${Math.round(54 * k)}px ${FONT}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText('FINISH', x, by + bh / 2 + 2);
+  g.fillText(tr('FINISH'), x, by + bh / 2 + 2);
   // balloons on the posts
   g.font = `${Math.round(60 * k)}px ${EMOJI}`;
   g.fillText('🎈', x - half, top - archH - 30 * k + 8 * Math.sin(t * 2));
@@ -489,7 +490,7 @@ function board(g, lane, r, pal, place, twist, t) {
   g.textBaseline = 'middle';
   g.textAlign = 'left';
   const medal = place === 1 ? '🥇' : place === 2 ? '🥈' : place === 3 ? '🥉' : '';
-  g.fillText(`🏁 Lap ${r.laps + 1}`, x + 18 * k, y + h * 0.32);
+  g.fillText(tr('🏁 Lap {0}', r.laps + 1), x + 18 * k, y + h * 0.32);
   g.textAlign = 'right';
   g.fillText(`${Math.floor(r.d)} m ${medal}`, x + w - 18 * k, y + h * 0.32);
   // the lap bar: you (a dot in your colour) and the monkey
@@ -621,6 +622,6 @@ function runCue(g, x, y, k, color, t) {
   g.fillText('🏃', 0, -22 - Math.abs(Math.sin(t * 9)) * 6);
   g.font = `900 34px ${FONT}`;
   g.fillStyle = '#1b1b3a';
-  g.fillText('RUN!', 0, 32);
+  g.fillText(tr('RUN!'), 0, 32);
   g.restore();
 }

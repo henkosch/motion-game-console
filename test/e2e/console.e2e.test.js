@@ -113,3 +113,27 @@ test('the full console flow in mouse mode, with a second player joining mid-game
     await browser.close();
   }
 });
+
+test('language changes live, survives reload and switches back to English', { skip }, async () => {
+  const browser = await launch(exe);
+  try {
+    const { page, problems, outside } = await openConsole(browser, url + '?mouse');
+    const toggle = () => page.evaluate(() => {
+      const c = window.__console;
+      c.go('settings', 'home');
+      c.screen.select(c, 'language');
+      const buttons = c.screen.buttons(c);
+      return [document.documentElement.lang, buttons.find((b) => b.id === 'language').sub, buttons.find((b) => b.id === 'done').label];
+    });
+    assert.equal(await page.title(), 'motion-console');
+    assert.deepEqual(await toggle(), ['hu', 'Magyar', 'Kész']);
+    await page.reload();
+    assert.equal(await page.title(), 'Mozgásra fel!');
+    assert.deepEqual(await toggle(), ['en', 'English', 'Done']);
+    assert.equal(await page.title(), 'motion-console');
+    assert.deepEqual(problems, []);
+    assert.deepEqual(outside, []);
+  } finally {
+    await browser.close();
+  }
+});

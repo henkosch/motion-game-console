@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Jungle Dash: a jungle path. Logs roll along the ground (JUMP over them) and parrots swoop in at head height
 // (DUCK under them). Each player sees a 3-2-1 count above their head with a big arrow showing which way to go:
 // right on time is PERFECT (2 points), in time is NICE (1), and a miss is a silly BONK. At sunset (half-way)
@@ -130,12 +131,12 @@ export default {
         perfect = ok && when >= 0.1 && when <= 0.9;
       }
       if (ok) {
-        ctx.report.score(p.n, perfect ? 2 : 1, x, y, perfect ? 'PERFECT!' : o.kind === 'log' ? 'NICE JUMP!' : 'NICE DUCK!');
+        ctx.report.score(p.n, perfect ? 2 : 1, x, y, perfect ? tr('PERFECT!') : o.kind === 'log' ? tr('NICE JUMP!') : tr('NICE DUCK!'));
         if (o.kind === 'log') ctx.sfx.boing();
         else ctx.sfx.whoosh();
         st.result = { text: perfect ? '⭐' : '👍', until: t + 0.8 };
       } else {
-        const label = o.kind === 'log' ? pick(rng, ['BONK!', 'Bonk! Oopsie!', 'Tripped! BONK!']) : pick(rng, ['BONK! Tweet!', 'Feathers! BONK!', 'Bird hug! BONK!']);
+        const label = o.kind === 'log' ? pick(rng, [tr('BONK!'), tr('Bonk! Oopsie!'), tr('Tripped! BONK!')]) : pick(rng, [tr('BONK! Tweet!'), tr('Feathers! BONK!'), tr('Bird hug! BONK!')]);
         ctx.report.miss(p.n, LOOK[o.kind].move, x, y, label);
         ctx.sfx.bonk();
         o.bonkAt = t;
@@ -152,7 +153,7 @@ export default {
         if (!sunset && ctx.progress() >= 0.5) {
           sunset = true;
           ctx.sfx.whoosh();
-          ctx.fx.pop('Sunset! Here come the bats!', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(tr('Sunset! Here come the bats!'), W / 2, H * 0.3, '#ffd23f');
         }
         for (const p of players) {
           const st = state(p.n);
@@ -415,7 +416,7 @@ export default {
           if (!o || e > 3 || e < -0.1) continue;
           const look = LOOK[o.kind];
           const hot = e < (o.kind === 'log' ? CUE_JUMP : CUE_DUCK);
-          const label = hot ? look.word : String(Math.ceil(e));
+          const label = hot ? tr(look.word) : String(Math.ceil(e));
           g.save();
           g.translate(x, y);
           const k = hot ? 1.15 + 0.1 * Math.sin(t * 25) : 1;

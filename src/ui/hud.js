@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // The heads-up display around a game: title, the big round clock, each player's score, shared hearts, the
 // pause button, and the "come back" banner for a player who left the picture.
 import { PLAYER, UI, panel, text, emoji, rr, mmss, W, H } from './theme.js';
@@ -16,7 +17,7 @@ export function drawHud(ctx, host, slots, now) {
   // title, top left
   panel(ctx, 24, 24, 470, 106, { r: 30 });
   emoji(ctx, def.icon, 82, 77, 62);
-  text(ctx, def.title, 132, 77, { size: 44, align: 'left', maxW: 350 });
+  text(ctx, tr(def.title), 132, 77, { size: 44, align: 'left', maxW: 350 });
 
   // the clock, between the title and the players: big, and pulsing red in the last 10 seconds
   const left = host.timeLeft;
@@ -60,7 +61,7 @@ export function drawHud(ctx, host, slots, now) {
     const flash = host.flash.get(s.n);
     const red = flash && host.t < flash.until;
     panel(ctx, x, y, 186, 106, { r: 30, fill: red ? 'rgba(200,40,60,0.95)' : look.color, edge: '#fff' });
-    text(ctx, look.name, x + 93, y + 30, { size: 26, color: look.light, stroke: look.dark });
+    text(ctx, tr(look.name), x + 93, y + 30, { size: 26, color: look.light, stroke: look.dark });
     text(ctx, String(host.scores.get(s.n) ?? 0), x + 93, y + 72, { size: 52 });
     if (s.state === 'lost' || s.state === 'held') {
       ctx.save();
@@ -110,7 +111,7 @@ export function drawLost(ctx, slots, now) {
     const y = H - 150 - i * 120;
     panel(ctx, W / 2 - 520, y - 50, 1040, 100, { fill: 'rgba(255,255,255,0.95)', edge: look.color });
     emoji(ctx, '👋', W / 2 - 460, y, 56);
-    text(ctx, `${look.name} player, come back! Stand in your spot, arms out.`, W / 2 + 30, y + 2, { size: 38, color: look.dark, stroke: null, maxW: 900 });
+    text(ctx, tr('{0} player, come back! Stand in your spot, arms out.', tr(look.name)), W / 2 + 30, y + 2, { size: 38, color: look.dark, stroke: null, maxW: 900 });
   });
 }
 
@@ -179,8 +180,8 @@ function drawRush(ctx, host, now) {
     ctx.translate(W / 2, H * 0.52); // below the coach's tip card
     ctx.scale(s, s);
     panel(ctx, -560, -95, 1120, 190, { r: 40, fill: 'rgba(220, 60, 20, 0.95)', edge: '#ffd23f' });
-    text(ctx, `⚡ FINAL ${Math.round(host.rushSec)} SECONDS! ⚡`, 0, -25, { size: 78, color: '#fff' });
-    text(ctx, 'Faster, faster!', 0, 52, { size: 46, color: '#ffe66d' });
+    text(ctx, tr('⚡ FINAL {0} SECONDS! ⚡', Math.round(host.rushSec)), 0, -25, { size: 78, color: '#fff' });
+    text(ctx, tr('Faster, faster!'), 0, 52, { size: 46, color: '#ffe66d' });
     ctx.restore();
   }
 }

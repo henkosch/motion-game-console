@@ -24,6 +24,16 @@ test('online voices are never used, even Indian English ones', () => {
   assert.equal(chooseVoice([v('Google English (India)', 'en-IN', false), v('Microsoft Neerja Online (Natural) - English (India)', 'en-IN', false)]), null);
 });
 
+test('Hungarian uses only a local Hungarian voice and never falls back to English', () => {
+  const others = [v('Tara', 'en-IN'), v('Online', 'hu-HU', false)];
+  assert.equal(chooseVoice(others, 'hu'), null);
+  for (const tag of ['hu-HU', 'hu_HU', 'HU', 'hu']) {
+    const local = v('Magyar', tag);
+    assert.equal(chooseVoice([...others, local], 'hu'), local);
+    assert.equal(chooseVoice([local]), null);
+  }
+});
+
 // A pretend speech engine that behaves like Safari's: speaking right after cancel() is the bug we avoid, and
 // it can "forget" to end an utterance (we unstick it ourselves).
 function fakeSynth() {

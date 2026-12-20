@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Shape Wall: a TV game show. A big foam wall slides out of the studio towards the players with a
 // body-shaped hole for each of them: ARMS UP, AIRPLANE or HANDS ON HEAD. The pose is shown big with a 3-2-1;
 // be in that shape when the wall arrives and it whooshes right through you (2 points), otherwise BONK! The
@@ -57,7 +58,7 @@ export default {
         pose = 'duck';
         duckShown = true;
         ctx.sfx.whoosh();
-        ctx.fx.pop('New: DUCK walls! 🐸', W / 2, H * 0.5, '#ffd23f');
+        ctx.fx.pop(tr('New: DUCK walls! 🐸'), W / 2, H * 0.5, '#ffd23f');
       } else pose = pick(rng, [...POSES, ...(half ? ['duck'] : [])].filter((p) => p !== lastPose));
       lastPose = pose;
       const dur = clamp(6.2 / ctx.level(), ctx.rush?.() ? 2.9 : 3.6, 6.5); // the final rush lets walls come quicker
@@ -192,11 +193,11 @@ export default {
             const x = p.head.x;
             const y = p.head.y - p.s * 1.8;
             if (wall.ok.has(p.n)) {
-              ctx.report.score(p.n, PTS, x, y, 'WHOOSH!');
+              ctx.report.score(p.n, PTS, x, y, tr('WHOOSH!'));
               ctx.fx.burst(p.sh.x, p.sh.y, '#fff6c4', 18);
               yay.set(p.n, t);
             } else {
-              ctx.report.miss(p.n, wall.pose, x, y, 'BONK!');
+              ctx.report.miss(p.n, wall.pose, x, y, tr('BONK!'));
               ctx.fx.burst(p.head.x, p.head.y, '#ffd23f', 14);
               dizzy.set(p.n, t);
               bonks++;
@@ -334,14 +335,14 @@ export default {
         g.lineWidth = 12;
         g.strokeStyle = wall.pose === 'duck' ? '#7a5cff' : '#ff8c42';
         g.stroke();
-        text(g, 'Make this shape!', cx, top + 44, { size: 38, color: '#3a1c71', stroke: null });
+        text(g, tr('Make this shape!'), cx, top + 44, { size: 38, color: '#3a1c71', stroke: null });
         drawDemo(g, wall.pose, holdT(wall.pose, t), cx, top + 385, 66, 2);
-        text(g, NAMES[wall.pose], cx, top + 432, { size: 44, color: '#e8590c', stroke: null, maxW: 370 });
+        text(g, tr(NAMES[wall.pose]), cx, top + 432, { size: 44, color: '#e8590c', stroke: null, maxW: 370 });
         g.restore();
         // 3, 2, 1, NOW!
         const e = eta();
         if (e <= 3 && e > -LATE) {
-          const label = e > 0.35 ? String(Math.ceil(e)) : 'NOW!';
+          const label = e > 0.35 ? String(Math.ceil(e)) : tr('NOW!');
           const hot = e <= 0.35;
           const f = e > 0 ? 1 - (e % 1) : 1;
           g.save();

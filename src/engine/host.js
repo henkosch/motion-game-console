@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Runs one round of a game: the clock, scores, shared hearts, difficulty, where each player's avatar stands
 // (one shared world or one lane each), effects, the coach, and the results. Games only describe their world
 // and report what happened; everything a console shows around a game lives here.
@@ -177,7 +178,7 @@ export class GameHost {
         this.fx.shake = Math.max(this.fx.shake, 14);
         if (this.hearts > 0) {
           this.hearts--;
-          if (this.hearts === 0) this.ended = { reason: 'hearts', message: 'Out of hearts!' };
+          if (this.hearts === 0) this.ended = { reason: 'hearts', message: tr('Out of hearts!') };
         }
         if (x !== undefined) this.burst(x, y, '#ff5d73', 18);
       },
@@ -295,7 +296,7 @@ export class GameHost {
     }
     this.autoEase();
     this.stepFx(dt);
-    if (!this.ended && this.clock.t >= this.roundSec) this.ended = { reason: 'time', message: "Time's up!" };
+    if (!this.ended && this.clock.t >= this.roundSec) this.ended = { reason: 'time', message: tr("Time's up!") };
   }
 
   autoEase() {

@@ -1,3 +1,4 @@
+import { tr } from '../i18n.js';
 // Mine Stomp: every kid digs their own mine shaft. Each JUMP stomps the brick under your feet (soft bricks crack
 // in one stomp, hard ones take two or three); when it breaks you drop down to the next layer. Gems, coins and
 // dinosaur bones hide in some bricks: step sideways onto them to dig them out. Shiny metal blocks can't be
@@ -150,7 +151,7 @@ export default {
       m.lastStomp = t;
       cell.hitAt = t;
       if (cell.metal) {
-        ctx.report.miss(p.n, 'sidestep', x, y, pick(rng, ['CLANG!', 'BOINNG! Metal!', 'Ouch, toes!']));
+        ctx.report.miss(p.n, 'sidestep', x, y, pick(rng, [tr('CLANG!'), tr('BOINNG! Metal!'), tr('Ouch, toes!')]));
         ctx.sfx.bonk();
         ctx.fx.burst(p.hip.x, floor, '#ffe066', 10);
         m.result = { text: '🦶', until: t + 0.7 };
@@ -159,14 +160,14 @@ export default {
       cell.hp--;
       const color = band(m.depth).brick;
       if (cell.hp > 0) {
-        ctx.report.good(p.n, x, y, 'Crack!');
+        ctx.report.good(p.n, x, y, tr('Crack!'));
         ctx.sfx.hit();
         ctx.fx.burst(p.hip.x, floor + 10, color, 8);
         return;
       }
       // it breaks: score it, and the whole layer crumbles so the kid drops down to the next one
       const pts = 1 + (cell.loot?.pts ?? 0);
-      ctx.report.score(p.n, pts, x, y, cell.loot ? `${cell.loot.name} +${pts}` : '+1');
+      ctx.report.score(p.n, pts, x, y, cell.loot ? `${tr(cell.loot.name)} +${pts}` : '+1');
       if (cell.loot) {
         ctx.sfx.gold();
         ctx.fx.burst(p.hip.x, floor + 20, '#ffd23f', 24);
@@ -201,7 +202,7 @@ export default {
         if (!dino && ctx.progress() >= 0.5) {
           dino = true;
           ctx.sfx.cheer();
-          ctx.fx.pop('The Dino layer! Dig up bones!', W / 2, H * 0.3, '#ffd23f');
+          ctx.fx.pop(tr('The Dino layer! Dig up bones!'), W / 2, H * 0.3, '#ffd23f');
         }
         for (const p of players) {
           const m = mine(p);
@@ -219,7 +220,7 @@ export default {
               m.c = nc;
               m.lastStep = t;
               ctx.sfx.whoosh();
-              if (wasMetal && !m.rows[0][nc].metal) ctx.report.good(p.n, p.head.x, p.head.y - p.s * 1.4, 'Good step!');
+              if (wasMetal && !m.rows[0][nc].metal) ctx.report.good(p.n, p.head.x, p.head.y - p.s * 1.4, tr('Good step!'));
             }
           }
           // stuck on metal for a long time (can't step, doesn't get it yet): a beaver comes to help
@@ -231,7 +232,7 @@ export default {
             m.metalSince = null;
             m.helpAt = t;
             ctx.sfx.boing();
-            ctx.fx.pop('A beaver helps! Now JUMP!', p.head.x, p.head.y - p.s * 2.4, '#ffd23f');
+            ctx.fx.pop(tr('A beaver helps! Now JUMP!'), p.head.x, p.head.y - p.s * 2.4, '#ffd23f');
           }
           if (p.jumped) m.pendingAt = t;
           // the stomp lands when the feet come down
@@ -536,7 +537,7 @@ export default {
             g.font = `900 44px ${ROUNDED}`;
             g.textAlign = 'center';
             g.textBaseline = 'middle';
-            g.fillText('STEP!', 0, 4);
+            g.fillText(tr('STEP!'), 0, 4);
             const bob = Math.abs(Math.sin(t * 8)) * 14;
             for (const dir of [-1, 1]) {
               const nc = m.c + dir;
@@ -564,7 +565,7 @@ export default {
             g.font = `900 42px ${ROUNDED}`;
             g.textAlign = 'center';
             g.textBaseline = 'middle';
-            g.fillText('JUMP!', 0, 4);
+            g.fillText(tr('JUMP!'), 0, 4);
             arrow(g, 125, -Math.abs(Math.sin(t * 8)) * 16, 90, 0, '#ff8a00');
           } else arrow(g, 0, -Math.abs(Math.sin(t * 8)) * 12, 60, 0, '#ff8a00');
           g.restore();
