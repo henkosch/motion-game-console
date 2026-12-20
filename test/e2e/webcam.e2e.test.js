@@ -4,10 +4,11 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { findBrowser, startServer, makeFakeWebcam, launch, openConsole, waitFor, wait } from './helpers.js';
 
 const exe = findBrowser();
-const photo = new URL('../fixtures/pose.jpg', import.meta.url).pathname;
+const photo = fileURLToPath(new URL('../fixtures/pose.jpg', import.meta.url));
 const skip = !exe
   ? 'no Chrome/Edge found (set BROWSER_PATH)'
   : !fs.existsSync(photo)
