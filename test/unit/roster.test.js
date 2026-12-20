@@ -222,3 +222,40 @@ test('a kid squatting down (looks like sitting) and missed for a moment while do
   assert.equal(s.state, 'active', 'found again, still squatting');
   assert.ok(Math.abs(s.pos.x - 900) < 30, 'and it is the kid, not the grown-up');
 });
+
+test('solo: after a missed frame and a hidden nose, the returning player is not a spectator', () => {
+  const r = new Roster();
+  r.setup(1);
+  let t = claim(r, { x: 960, sig: synthSig(0) });
+  r.update([], t);
+  const partial = kid(980);
+  partial.px[0].v = 0.1;
+  r.update([partial], t += 1 / FPS);
+  for (let i = 0; i < FPS; i++) {
+    r.update([kid(980)], t += 1 / FPS);
+    assert.equal(r.slots[0].state, 'active');
+    assert.equal(r.tracks.length, 0);
+  }
+});
+
+test('solo: recover after a long squat without asking the same player to claim again', () => {
+  const r = new Roster();
+  r.setup(1);
+  let t = claim(r, { x: 960, sig: synthSig(0) });
+  for (let i = 0; i < FPS; i++) r.update([], t += 1 / FPS);
+  for (let i = 0; i < FPS * 4; i++) r.update([kid(960, { seated: true })], t += 1 / FPS);
+  assert.equal(r.slots[0].state, 'lost');
+  for (let i = 0; i < FPS; i++) r.update([kid(960)], t += 1 / FPS);
+  assert.equal(r.slots[0].state, 'active');
+});
+
+test('solo: a newcomer in different clothes cannot take over after a long squat', () => {
+  const r = new Roster();
+  r.setup(1);
+  let t = claim(r, { x: 960, sig: synthSig(0) });
+  for (let i = 0; i < FPS; i++) r.update([], t += 1 / FPS);
+  for (let i = 0; i < FPS * 5; i++) {
+    r.update([kid(960, { seated: i < FPS * 4, sig: synthSig(8) })], t += 1 / FPS);
+    assert.equal(r.slots[0].state, 'lost');
+  }
+});
