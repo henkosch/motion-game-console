@@ -158,6 +158,22 @@ export class Roster {
       ...this.tracks.map((tr) => ({ kind: 'track', tr })),
     ];
     const cost = rows.map((r) => dets.map((det) => (r.kind === 'slot' ? this.slotCost(r.s, det, t) : this.trackCost(r.tr, det, t))));
+    // A missed frame can create a second track for the same child. Its more
+    // recent position can then win every frame, starving the held player.
+    // Prefer a close, unambiguous solo match over a newly created track only.
+    const solo = this.slots.length === 1 ? this.slots[0] : null;
+    const duplicateTracks = new Set();
+    if (solo?.state === 'held' && dets.length === 1 && cost[0][0] < 1) {
+      const d = dets[0].d;
+      if (!d.partial && d.posture === 'stand' && Math.abs(d.x - solo.pos.x) < solo.s) {
+        rows.forEach((row, i) => {
+          if (row.kind === 'track' && row.tr.born > solo.lastSeen && cost[i][0] < 1) {
+            duplicateTracks.add(row.tr);
+            cost[i][0] = Infinity;
+          }
+        });
+      }
+    }
     const match = solve(cost, TUNING.missCost);
     const takenBySlot = new Set();
     const trackOf = new Map(); // det -> track
@@ -169,6 +185,7 @@ export class Roster {
         const c = cost[ri][j];
         const alike = (a, b) => !a.sig || !b.sig || sigDistance(a.sig.bins, b.sig.bins) < 0.1;
         const rival = cost[ri].some((c2, k) => k !== j && c2 < c * 1.15 + 0.05 && alike(dets[k], dets[j]));
+        for (const tr of duplicateTracks) this.forgetTrack(tr);
         this.see(r.s, dets[j], t, !rival);
         takenBySlot.add(j);
       } else trackOf.set(j, r.tr);
@@ -358,7 +375,13 @@ export class Roster {
     dets.forEach((det, j) => {
       if (takenBySlot.has(j)) return;
       const tr = trackOf.get(j);
-      if (tr && t - tr.born > 3) return; // someone who has been here all along (the grown-up on the sofa)
+      // A child who was first seen crouching after a dropout can take
+      // several seconds to stand up. Still require the full clothing,
+      // posture, size, uniqueness and consecutive-frame checks below.
+      if (tr && t - tr.born > 3) {
+        const near = Math.abs(det.d.x - s.pos.x) < s.s && Math.abs(det.d.y - s.pos.y) < s.s;
+        if (this.slots.length !== 1 || dets.length !== 1 || tr.born <= s.lastSeen || !near) return;
+      }
       const d = det.d;
       if (d.partial || d.posture !== 'stand' || d.quality < 0.6 || !det.sig || det.sig.conf < TUNING.sigTrust) return;
       const ratio = d.s / s.s;
